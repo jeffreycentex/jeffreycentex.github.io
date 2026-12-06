@@ -38,3 +38,15 @@ I've tested the app on an **iPhone Duo** and **iPad mini**. The current build fo
 ## Try it on TestFlight
 
 Interested in testing? [Email me to request an invite](mailto:jeffrey@jeffreyrandow.org?subject=ICOM%20Remote%20TestFlight). Include the email address you use with TestFlight so I can add you to the group.
+
+## Privacy Policy
+
+ICOM Remote for iOS does not collect personal information or usage data. The app does not send data to the developer or to any third party. It does not use analytics, advertising trackers, or automated crash reporting.
+
+The app communicates directly with the radio you configure to exchange control commands and audio. It uses the microphone when you transmit voice. Recordings are saved only to the locations you specify. If you choose a cloud-synced folder, syncing is handled by your device and the storage provider you chose.
+
+If you email me for a TestFlight invite, I use the address you provide to send the invitation through Apple TestFlight.
+
+## Support
+
+Support is handled through [GitHub Issues](https://github.com/jeffreycentex/icom-remote-ios-next/issues). Use it to report bugs, ask for help, or request features. When reporting a problem, include your app version, device model, iOS or iPadOS version, and radio model. Issues are public, so remove credentials, station addresses, and other private details before posting.
