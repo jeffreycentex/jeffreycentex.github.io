@@ -1,12 +1,12 @@
 ---
 title: Icom Remote Client install guide
-description: Download or build Icom Remote Client Next from the digitalmodes branch, connect to your radio, route audio, set up rigctld and the API, and troubleshoot.
+description: Download or build Icom Remote Client Next, connect to your radio, route audio, set up rigctld and the API, and troubleshoot.
 section: Software
 order: 20
-repo: https://github.com/jeffreycentex/icom-remote-client-next/tree/digitalmodes
+repo: https://github.com/jeffreycentex/icom-remote-client-next
 ---
 
-How to install Icom Remote Client Next (the **`digitalmodes` branch**) and connect it to a radio. For features and screenshots, see the [project overview](/projects/icom-remote/). For decoding and FLAMP, see [Data decoding and FLAMP](/docs/icom-remote-data/).
+How to install Icom Remote Client Next and connect it to a radio. For features and screenshots, see the [project overview](/projects/icom-remote/). For decoding and FLAMP, see [Data decoding and FLAMP](/docs/icom-remote-data/).
 
 > **Transmit safety.** This app can key your transmitter. Test receive-only first, and transmit only when you are licensed and authorized on that frequency.
 
@@ -51,9 +51,9 @@ You need **Python 3.12 or newer** and a **C/C++17 compiler** for the native deco
 - **Windows:** use MSYS2 UCRT64 with MinGW GCC for the native build.
 
 ```sh
-git clone -b digitalmodes https://github.com/jeffreycentex/icom-remote-client-next.git
+git clone https://github.com/jeffreycentex/icom-remote-client-next.git
 cd icom-remote-client-next
-git checkout v1.2              # or another release tag
+git checkout v2.0              # or another release tag
 python -m venv .venv
 ```
 
@@ -82,7 +82,7 @@ python run_icomremote.py
 
 `python -m icomremote` is an equivalent entry point. For verbose logging use `--debug --log-file icom-debug.log`.
 
-To track the newest work instead of a tag, skip the `git checkout` and run `git pull` on the `digitalmodes` branch.
+To track the newest work instead of a tag, skip the `git checkout` and run `git pull` on the `main` branch.
 
 ### Build a standalone app
 
@@ -207,7 +207,7 @@ python run_icomremote.py ctl record-start --name "{date}_net" --max-seconds 3600
 python run_icomremote.py ctl record-stop
 ```
 
-The endpoint reference is in the [API document](https://github.com/jeffreycentex/icom-remote-client-next/blob/digitalmodes/docs/API.md).
+The endpoint reference is in the [API document](https://github.com/jeffreycentex/icom-remote-client-next/blob/main/docs/API.md).
 
 ## Recording
 
@@ -260,7 +260,7 @@ For a source install:
 ```sh
 cd icom-remote-client-next
 git fetch
-git checkout digitalmodes && git pull
+git checkout main && git pull
 source .venv/bin/activate
 python -m pip install --require-hashes -r requirements.lock
 python build_decoder.py

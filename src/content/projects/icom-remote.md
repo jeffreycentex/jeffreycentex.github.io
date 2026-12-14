@@ -1,48 +1,55 @@
 ---
 title: Icom Remote Client Next
 tagline: An open-source RS-BA1 client for Icom radios with remote voice and data, dual audio outputs, built-in MFSK and Contestia decoding, FLAMP file reception, Hamlib and an HTTP API.
-repo: https://github.com/jeffreycentex/icom-remote-client-next/tree/digitalmodes
+repo: https://github.com/jeffreycentex/icom-remote-client-next
 docs: icom-remote
 order: 20
 platforms: [Windows, macOS, Linux]
 tags: [Python, PySide6, RS-BA1, Icom, Digital modes, FLAMP]
 license: GPL-3.0-or-later
 screenshots:
-  - src: /img/projects/icom-macos.webp
+  - src: /img/projects/icom-v2-macos.webp
     alt: Icom Remote Next Radio tab on macOS showing connection, tuning, filters, presets and meters
-    caption: Radio tab. Connection, tuning, mode, filters, presets, PTT, RF power and meters.
-  - src: /img/projects/icom-audio.webp
+    caption: Radio tab in the Light theme, with VFO controls, presets and signal, output and SWR meters.
+  - src: /img/projects/icom-v2-dark.webp
+    alt: Icom Remote Next Radio tab in the Dark theme
+    caption: The Radio tab in the Dark theme. System appearance and several named themes are also available.
+  - src: /img/projects/icom-v2-audio.webp
     alt: Audio tab with two receive outputs, transmit input and modulation-source settings
     caption: Audio tab. Two receive outputs with separate gains, a transmit input, and DATA MOD / DATA OFF MOD switching.
-  - src: /img/projects/icom-data.webp
+  - src: /img/projects/icom-v2-data.webp
     alt: Data tab showing demonstration MFSK32 decoded text with quality meter and squelch
     caption: Data tab. Built-in MFSK16/32/64 and Contestia decoding with RSID auto-detection and squelch.
-  - src: /img/projects/icom-flamp.webp
+  - src: /img/projects/icom-v2-flamp.webp
     alt: FLAMP tab showing complete and partial demonstration transfers
     caption: FLAMP tab. Files and messages with retained blocks, missing-block tracking and automatic saving.
-  - src: /img/projects/icom-dsp.webp
+  - src: /img/projects/icom-v2-dsp.webp
     alt: DSP tab with radio noise reduction, noise blanker and notch plus computer bandpass and notch filters
     caption: DSP tab. IC-7300MK2 radio DSP controls and computer bandpass and notch filters.
-  - src: /img/projects/icom-recording-control.webp
+  - src: /img/projects/icom-v2-recording-control.webp
     alt: Recording and control tab showing recording formats and local rig-control servers
     caption: Recording and control tab. WAV and M4A/MP4 recording, Hamlib rigctld and the HTTP API.
-  - src: /img/projects/icom-log.webp
+  - src: /img/projects/icom-v2-log.webp
     alt: Log tab showing the current session log and export button
     caption: Log tab. Live session log with full export.
 ---
 
-> This page covers the **`digitalmodes` branch**, which has the current features, screenshots and releases (v1.2 at the time of writing). [Browse the branch on GitHub](https://github.com/jeffreycentex/icom-remote-client-next/tree/digitalmodes).
+> **Version 2.0 is available** for Windows, macOS and Linux. [Download v2.0](https://github.com/jeffreycentex/icom-remote-client-next/releases/tag/v2.0) or see the [release notes](https://github.com/jeffreycentex/icom-remote-client-next/blob/v2.0/CHANGELOG.md).
 
 Icom Remote Next is a Python implementation of Icom's **RS-BA1 network protocol** for Windows, macOS and Linux. It builds on the protocol work in [kappanhang](https://github.com/nonoo/kappanhang) and wraps it in a desktop interface that connects directly to an **IC-7300MK2 or IC-705** over the radio's built-in LAN or WLAN connection. There is no RS-BA1 software and no PC at the radio.
 
 I use it every day to take part in Air Force MARS nets from remote sites, working both voice and digital traffic through the station's radio. Switching between remote voice operation and data from a computer at the radio is part of that everyday workflow.
 
+The screenshots show a simulated IC-7300MK2 with sample settings and traffic.
+
 ## Features
 
-- **Control** frequency, mode (LSB, USB, AM, FM and the DATA variants), FIL1 to FIL3, RF power and the antenna tuner, with up to 15 frequency presets.
+- **Control** frequency, mode (LSB, USB, AM, FM and the DATA variants), FIL1 to FIL3, RF power and the antenna tuner, with VFO A/B selection, A=B and A↔B, attenuator, preamp and speech compressor controls. Signal, output and SWR meters are visible on the Radio tab.
+- **Edit up to 15 presets** in a table. Presets can set the mode and, for FM repeaters, the offset and CTCSS or DCS settings.
+- **Choose a theme** or let the app follow your system’s light or dark appearance.
 - **Two receive outputs at once**, each with its own gain and buffering. For example, feed a decoder through a virtual cable and listen on speakers at the same time.
 - **Transmit voice or data** from a microphone or a virtual cable, with armed Space-bar voice PTT and CAT-controlled data PTT.
-- **Switch the transmit source while connected.** DATA MOD and DATA OFF MOD move between LAN and local USB with PTT released first, a confirmed readback and tracked restoration.
+- **Switch the transmit source while connected.** DATA MOD and DATA OFF MOD move between LAN and local USB with PTT released first, a confirmed readback and tracked restoration. On disconnect, the app can restore the original sources or set each one to LAN, USB, MIC or MIC/USB.
 - **Decode digital modes in the app:** MFSK16, MFSK32, MFSK64 and Contestia 4-250, with RSID auto-detection, adjustable squelch, live receiver audio or saved audio files.
 - **Receive FLAMP files and messages,** retaining valid blocks across repeats and decoder restarts, then saving automatically or on request.
 - **Filter and tune.** IC-7300MK2 noise reduction, noise blanker and notch, plus a computer bandpass and manual notch. Low Power Tune and Powered Tune send a 1 kHz tone to start antenna tuning.
@@ -73,6 +80,8 @@ The built-in digital features are receive-only. Programs such as fldigi, WSJT-X 
 Connection with other RS-BA1 radios is not guaranteed by the *Auto* profile.
 
 ## What changed recently
+
+- **v2.0:** System appearance and selectable themes, more front-panel controls, output and SWR meters, an editable preset table with FM repeater settings, and configurable modulation sources after disconnect. [Full changelog](https://github.com/jeffreycentex/icom-remote-client-next/blob/v2.0/CHANGELOG.md)
 
 - **v1.2:** Data and FLAMP tabs with a bundled native decoder, two simultaneous receive outputs, connected DATA MOD and DATA OFF MOD switching, TUNE as a toggle with Low Power and Powered Tune, and a Custom receive filter.
 - **v1.1:** DSP tab, Low Power Tune, 15 presets and a Log tab with export.

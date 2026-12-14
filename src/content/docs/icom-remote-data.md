@@ -3,10 +3,10 @@ title: Icom Remote data decoding and FLAMP
 description: Use the built-in MFSK and Contestia decoder, RSID auto-detection, audio-file decoding, FLAMP file reception and the DSP filters in Icom Remote Client Next.
 section: Software
 order: 25
-repo: https://github.com/jeffreycentex/icom-remote-client-next/tree/digitalmodes
+repo: https://github.com/jeffreycentex/icom-remote-client-next
 ---
 
-The **Data**, **FLAMP** and **DSP** tabs in [Icom Remote Client Next](/docs/icom-remote/) (the `digitalmodes` branch) decode digital modes without any other program. For installing the app, see the [install guide](/docs/icom-remote/), and for screenshots see the [project overview](/projects/icom-remote/).
+The **Data**, **FLAMP** and **DSP** tabs in [Icom Remote Client Next](/docs/icom-remote/) decode digital modes without any other program. For installing the app, see the [install guide](/docs/icom-remote/), and for screenshots see the [project overview](/projects/icom-remote/).
 
 These features are **receive-only**. To transmit, use fldigi, WSJT-X or MS-DMT with the client's [rig control and audio cables](/docs/icom-remote/).
 
