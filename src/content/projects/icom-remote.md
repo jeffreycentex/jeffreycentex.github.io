@@ -36,7 +36,7 @@ screenshots:
 
 > **Version 2.0 is available** for Windows, macOS and Linux. [Download v2.0](https://github.com/jeffreycentex/icom-remote-client-next/releases/tag/v2.0) or see the [release notes](https://github.com/jeffreycentex/icom-remote-client-next/blob/v2.0/CHANGELOG.md).
 
-Icom Remote Next is a Python implementation of Icom's **RS-BA1 network protocol** for Windows, macOS and Linux. It builds on the protocol work in [kappanhang](https://github.com/nonoo/kappanhang) and wraps it in a desktop interface that connects directly to an **IC-7300MK2 or IC-705** over the radio's built-in LAN or WLAN connection. There is no RS-BA1 software and no PC at the radio.
+Icom Remote Next is a Python implementation of Icom's **RS-BA1 network protocol** for Windows, macOS and Linux. It builds on the protocol work in [kappanhang](https://github.com/nonoo/kappanhang) and wraps it in a desktop interface that connects directly to an **IC-7300MK2 or IC-705** over the radio's built-in LAN or WLAN connection. The radio’s network interface handles the connection directly. You can control the radio through Hamlib rigctl and route audio to external programs. [Virtual audio cable guide](/docs/virtual-audio/)
 
 I use it every day to take part in Air Force MARS nets from remote sites, working both voice and digital traffic through the station's radio. Switching between remote voice operation and data from a computer at the radio is part of that everyday workflow.
 
@@ -50,7 +50,7 @@ The screenshots show a simulated IC-7300MK2 with sample settings and traffic.
 - **Two receive outputs at once**, each with its own gain and buffering. For example, feed a decoder through a virtual cable and listen on speakers at the same time.
 - **Transmit voice or data** from a microphone or a virtual cable, with armed Space-bar voice PTT and CAT-controlled data PTT.
 - **Switch the transmit source while connected.** DATA MOD and DATA OFF MOD move between LAN and local USB with PTT released first, a confirmed readback and tracked restoration. On disconnect, the app can restore the original sources or set each one to LAN, USB, MIC or MIC/USB.
-- **Decode digital modes in the app:** MFSK16, MFSK32, MFSK64 and Contestia 4-250, with RSID auto-detection, adjustable squelch, live receiver audio or saved audio files.
+- **Decode digital text from receiver audio** using the app’s bundled fldigi-derived MFSK16, MFSK32, MFSK64 and Contestia 4-250 modems. The decoder supports RSID auto-detection, adjustable squelch and saved audio files.
 - **Receive FLAMP files and messages,** retaining valid blocks across repeats and decoder restarts, then saving automatically or on request.
 - **Filter and tune.** IC-7300MK2 noise reduction, noise blanker and notch, plus a computer bandpass and manual notch. Low Power Tune and Powered Tune send a 1 kHz tone to start antenna tuning.
 - **Record** received audio as WAV or AAC in M4A/MP4.
@@ -79,7 +79,7 @@ The built-in digital features are receive-only. Programs such as fldigi, WSJT-X 
 
 Connection with other RS-BA1 radios is not guaranteed by the *Auto* profile.
 
-## What changed recently
+## Changelog
 
 - **v2.0:** System appearance and selectable themes, more front-panel controls, output and SWR meters, an editable preset table with FM repeater settings, and configurable modulation sources after disconnect. [Full changelog](https://github.com/jeffreycentex/icom-remote-client-next/blob/v2.0/CHANGELOG.md)
 
@@ -94,3 +94,16 @@ IC-7300MK2 or IC-705, over UDP (ports 50001 to 50003), to Icom Remote, which fee
 ## Credits and licensing
 
 GPL-3.0-or-later. The RS-BA1 implementation is based on kappanhang (MIT). The digital reception engine uses fldigi-derived native modem sources, with their GPL and LGPL notices retained in the repository.
+
+
+## Installation and guides
+
+Start with the [install and update guide](/docs/icom-remote/). See [Icom Remote DSP](/docs/icom-remote-data/) for receive filters, [Remote Data Decoding and FLAMP](/docs/kiwisdr-remote-data/) for the built-in decoder, and the [virtual audio cable guide](/docs/virtual-audio/) for external audio routing.
+
+## Privacy Policy
+
+The app connects directly to the radio you configure for control and audio. It makes no outbound connections to third-party services and sends no telemetry or recordings to the developer. Recordings are saved to the folder you select. Settings, logs, and any credentials you choose to remember are stored locally.
+
+## Support Policy
+
+Use [GitHub Issues](https://github.com/jeffreycentex/icom-remote-client-next/issues) for help, bug reports, and feature requests. Include the app version, OS, radio model, and steps to reproduce the problem. Remove credentials and private station addresses before posting.

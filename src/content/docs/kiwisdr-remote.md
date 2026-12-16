@@ -6,11 +6,11 @@ order: 10
 repo: https://github.com/jeffreycentex/kiwisdr-remote-client/tree/main
 ---
 
-How to install KiwiSDR Remote Client (the **`main` branch**) and connect it to a receiver and a decoder. For features and screenshots, see the [project overview](/projects/kiwisdr-remote/). For the Data and FLAMP tabs, see [KiwiSDR Remote data decoding and FLAMP](/docs/kiwisdr-remote-data/).
+How to install KiwiSDR Remote Client (the **`main` branch**) and connect it to a receiver and a decoder. For features and screenshots, see the [project overview](/projects/kiwisdr-remote/). For the Data and FLAMP tabs, see [Remote Data Decoding and FLAMP](/docs/kiwisdr-remote-data/).
 
 ## Before you start
 
-- A **KiwiSDR address** as `host:port` (for example `kiwi.example.net:8073`), or `https://host[:port]` for a TLS receiver. Find one on the [worldwide map](http://map.kiwisdr.com/) or the [receiver list](http://rx.kiwisdr.com/). To try the client right away, use mine in New Braunfels, Texas: `newbraunfels.proxy.kiwisdr.com:8073` ([open it in a browser](http://newbraunfels.proxy.kiwisdr.com:8073)).
+- A **KiwiSDR address** as `hostname:port` (default port **8073**, for example `kiwi.example.net:8073`), or `https://host[:port]` for a TLS receiver. Find one on the [worldwide map](http://map.kiwisdr.com/) or the [receiver list](http://rx.kiwisdr.com/). To try the client right away, use mine in New Braunfels, Texas: `newbraunfels.proxy.kiwisdr.com:8073` ([open it in a browser](http://newbraunfels.proxy.kiwisdr.com:8073)).
 - A [virtual audio cable](/docs/virtual-audio/) if you want to feed fldigi, WSJT-X or JS8Call.
 - **Python 3.10 or newer** and a C and C++17 compiler, only for a source install. Packaged builds include everything.
 - **Linux:** PortAudio and the usual Qt runtime libraries.
@@ -27,7 +27,7 @@ Download the archive for your system from the [v2.0 release](https://github.com/
 
 **KiwiSDR Remote** opens the GUI, and **kiwiremote-cli** runs headless mode and API commands. The decoder is built in.
 
-macOS builds are ad-hoc signed and not notarized, so macOS may block the first launch. Open it once, then choose **System Settings → Privacy & Security → Open Anyway**. Only use downloads from the repository's own Releases page.
+macOS builds are ad-hoc signed and lack notarization. On first launch, you may see **“KiwiSDR Remote.app” Not Opened** with **Move to Trash** and **Done** buttons. Click **Done**. If you downloaded the app from the project’s Releases page and trust the download, go to **System Settings → Privacy & Security → Open Anyway** and confirm. [Apple’s guide to opening apps on Mac](https://support.apple.com/en-us/102445)
 
 ## Option 2: Run from source
 
@@ -43,6 +43,24 @@ python run_kiwiremote.py
 
 Use `python3` if that is what your system calls it. `python build_decoder.py` builds the bundled digital decoder, so run it once after installing.
 
+### Use uv for the source install
+
+After cloning and entering the repository, use uv to create the environment and install the dependencies. [Install uv](https://docs.astral.sh/uv/getting-started/installation/)
+
+```sh
+uv venv --python 3.10
+uv pip install -r requirements.txt
+```
+
+On macOS and Linux, build the decoder and start the app with the environment’s Python:
+
+```sh
+.venv/bin/python build_decoder.py
+.venv/bin/python run_kiwiremote.py
+```
+
+On Windows, build in the MSYS2 UCRT64 shell with `.venv/Scripts/python.exe build_decoder.py --cc gcc --cxx g++`. Then launch from PowerShell with `.venv\Scripts\python.exe run_kiwiremote.py`.
+
 ### Compilers for the decoder
 
 | Platform | What to install |
@@ -57,7 +75,7 @@ Use `python3` if that is what your system calls it. `python build_decoder.py` bu
 |---|---|
 | PyAV | M4A/MP4 (AAC) recording and extra audio-file formats for decoding. WAV works without it. |
 | SciPy | The local Audio Bandpass and Manual Notch filters. |
-| `samplerate` | Higher-quality resampling (otherwise linear interpolation). It is skipped on Windows. |
+| `samplerate` | Higher-quality resampling (otherwise linear interpolation). The app skips this dependency on Windows. Build instructions are in the [bundled kiwiclient README](https://github.com/jeffreycentex/kiwisdr-remote-client/blob/main/third_party/kiwiclient/README.md). |
 | `certifi` | Extra TLS trust certificates. |
 
 The Python package and launchers keep their original names (`kiwiremote`, `run_kiwiremote.py`, `kiwiremote-cli`) for compatibility. The desktop app is still called **KiwiSDR Remote**.
@@ -76,7 +94,7 @@ The pinned kiwiclient sources are already included. Use `python fetch_kiwiclient
 
 ## First run
 
-1. Enter `host:port` and choose **Connect**. Give a receiver password only if the receiver needs one. The password is sent both for receiver access and for Kiwi's daily IP time-limit exemption, and an exemption only works if it matches the password the receiver owner configured.
+1. Enter `hostname:port` and choose **Connect**. The default port is **8073**. A password is optional. If you need one for access or a time-limit exemption, ask the KiwiSDR owner. The password is sent both for receiver access and for Kiwi's daily IP time-limit exemption, and an exemption only works if it matches the password the receiver owner configured.
 2. On **Listen**, set the frequency in kHz, the mode and the bandwidth.
 3. On **Audio**, choose an output under **Play to**. Turn on **Also play to** to send the same audio to a second device, for example your speakers and `BlackHole 2ch`. Each output has its own gain and remembers its selection.
 4. To record, open **Audio → Record to file**, choose a format and folder, and click **Record**. **Open** reveals the folder.
@@ -116,7 +134,7 @@ Use Ctrl on Windows and Linux, Command on macOS.
 
 ## Connect a decoder
 
-You can use the built-in decoder (see [data decoding and FLAMP](/docs/kiwisdr-remote-data/)), or an external one:
+You can use the built-in decoder (see [Remote Data Decoding and FLAMP](/docs/kiwisdr-remote-data/)), or an external one:
 
 1. Send the client's audio to a virtual cable on the **Audio** tab.
 2. In fldigi, WSJT-X or JS8Call, choose the matching end of that cable as the audio **input**. Device names for each OS are in [Virtual audio cables](/docs/virtual-audio/).
@@ -182,6 +200,15 @@ source .venv/bin/activate
 python -m pip install -r requirements.txt
 python build_decoder.py
 ```
+
+For a uv source install, switch to `main` and pull as above. Then refresh dependencies and rebuild the native decoder:
+
+```sh
+uv pip install --upgrade -r requirements.txt
+.venv/bin/python build_decoder.py
+```
+
+On Windows, use the MSYS2 UCRT64 decoder build command from the source install steps.
 
 For a packaged app, download the newer release archive.
 

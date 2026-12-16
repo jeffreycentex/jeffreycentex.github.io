@@ -22,7 +22,7 @@ const [lead, ...rest] = d.screenshots;
       <p>{d.tagline}</p>
       <div class="chips" style="margin-bottom:1rem">{d.platforms.map((p) => <span class="chip active">{p}</span>)}{d.tags.map((t) => <span class="chip">{t}</span>)}{d.license && <span class="chip">{d.license}</span>}</div>
       <div class="btn-row" style="margin-top:.5rem">
-        {d.docs && <a class="btn btn-primary" href={`/docs/${d.docs}/`}><Icon name="download" size={18} /> Install guide</a>}
+        {d.docs && <a class="btn btn-primary" href={`/docs/${d.docs}/`}>{d.docsLabel}</a>}
         <a class="btn" href={d.repo}><Icon name="github" size={18} /> Source &amp; releases</a>
       </div>
     </div>
@@ -49,8 +49,7 @@ const [lead, ...rest] = d.screenshots;
         {d.docs && (
           <div class="card" style="margin-top:2.5rem;max-width:82ch">
             <h3>Ready to try it?</h3>
-            <p>The install guide covers requirements, downloads, building from source, and first-run setup.</p>
-            <div class="btn-row" style="margin-top:.5rem"><a class="btn btn-primary" href={`/docs/${d.docs}/`}>Open the install guide <Icon name="arrow" size={18} /></a></div>
+            <div class="btn-row" style="margin-top:.5rem"><a class="btn btn-primary" href={`/docs/${d.docs}/`}>Open the {d.docsLabel.toLowerCase()} <Icon name="arrow" size={18} /></a></div>
           </div>
         )}
       </article>

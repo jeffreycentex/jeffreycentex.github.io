@@ -30,9 +30,9 @@ screenshots:
 
 > **Version 2.0 is available** for Windows, macOS and Linux. The main branch is the source for current development and documentation. [Download v2.0](https://github.com/jeffreycentex/kiwisdr-remote-client/releases/tag/v2.0) · [Changelog](https://github.com/jeffreycentex/kiwisdr-remote-client/blob/main/CHANGELOG.md)
 
-KiwiSDR Remote Client connects to a [KiwiSDR](http://kiwisdr.com) on your local network or over the internet, using the receiver protocol from the KiwiSDR team's [kiwiclient](https://github.com/jks-prv/kiwiclient). Listen through your speakers, send audio over a virtual cable to programs like fldigi or WSJT-X, or do both at once. It is **receive-only**, so there is no transmit path and no PTT to worry about.
+KiwiSDR Remote Client connects to a [KiwiSDR](http://kiwisdr.com) on your local network or over the internet, using the receiver protocol from the KiwiSDR team's [kiwiclient](https://github.com/jks-prv/kiwiclient). Listen through speakers, route audio to fldigi or WSJT-X through a virtual cable, or do both at once. You can also control tuning and mode through Hamlib rigctl. [Virtual audio cable guide](/docs/virtual-audio/) It is **receive-only**, so there is no transmit path and no PTT to worry about.
 
-It builds on [kiwisdr-remote](https://github.com/jeffreycentex/kiwisdr-remote) and bundles a pinned copy of kiwiclient. To find a receiver, try the [KiwiSDR worldwide map](http://map.kiwisdr.com/), the [receiver list](http://rx.kiwisdr.com/), or [mine in New Braunfels, Texas](http://newbraunfels.proxy.kiwisdr.com:8073).
+To find a receiver, try the [KiwiSDR worldwide map](http://map.kiwisdr.com/), the [receiver list](http://rx.kiwisdr.com/), or [mine in New Braunfels, Texas](http://newbraunfels.proxy.kiwisdr.com:8073).
 
 ## Features
 
@@ -40,7 +40,7 @@ It builds on [kiwisdr-remote](https://github.com/jeffreycentex/kiwisdr-remote) a
 
 - **Tune** USB, LSB, AM, AMN, AMW and FMN with adjustable bandwidth and receiver-specific frequency limits.
 - **Listen on two devices at once,** with separate gain and clock correction for each. For example, send audio to speakers and to a virtual cable together. Stopping or losing one output leaves the other running.
-- **Decode digital text** from receiver audio: MFSK16, MFSK32, MFSK64 and Contestia 4-250, with live squelch, a quality meter and **RSID Auto** mode.
+- **Decode digital text from receiver audio** directly in the app using the bundled fldigi-derived MFSK16, MFSK32, MFSK64 and Contestia 4-250 modems, with live squelch, a quality meter and **RSID Auto**.
 - **Decode a saved recording** with the same squelch and auto-detection, even without a receiver connected.
 - **Receive FLAMP files,** with CRC checking, missing-block tracking across repeated transmissions, BASE64/128/256 and LZMA support, and automatic or manual saving.
 - **Record** native-rate mono WAV, or AAC in M4A/MP4 when PyAV is installed. Existing recordings are never intentionally replaced.
@@ -50,7 +50,12 @@ It builds on [kiwisdr-remote](https://github.com/jeffreycentex/kiwisdr-remote) a
 - **Headless mode** with a `ctl` command line to connect, tune and record without loading Qt.
 - **Compact desktop UI:** a 680 × 680 window with Listen, Audio, DSP, Automation, Data, FLAMP and Log tabs. The app follows system light or dark appearance and offers selectable themes.
 
-The bundled decoder engine uses the GPL fldigi modem implementation and needs no fldigi installation or virtual audio cable. THOR is deferred.
+The bundled decoder engine uses the GPL fldigi modem implementation and needs no fldigi installation or virtual audio cable.
+
+## Limitations
+
+- KiwiSDR’s built-in extensions and antenna switchers are unsupported.
+- The client connects to KiwiSDR receivers. OpenWebRX and WebSDR servers are unsupported.
 
 ## Built to be safe
 
@@ -68,7 +73,7 @@ The bundled decoder engine uses the GPL fldigi modem implementation and needs no
 3. The built-in Data and FLAMP tabs decode MFSK, Contestia and files directly. Or an external decoder reads the cable and tunes the receiver through rigctld.
 4. Recordings and the API let you automate nets and monitoring.
 
-## What’s new in 2.0
+## Changelog
 
 Version 2.0 brings the digital receive features from the preview releases into the main desktop app. The redesigned Listen tab puts Quick Tune beside the tuning controls and the S-meter next to connection status. The waterfall pauses when you switch away from Listen or minimize the app, while audio keeps playing.
 
@@ -76,4 +81,17 @@ This release also adds an Exit button and improves input validation, recording s
 
 ## Platforms and validation
 
-Windows, macOS and Linux, with Python 3.10 or newer for source installs. CI runs the test suite on all three platforms. It has been validated on macOS with real Qt and PyAV, a standalone app build, and live tuning and WAV recording against a public KiwiSDR. Physical audio devices and decoder applications still need testing on each system.
+Windows, macOS and Linux, with Python 3.10 or newer for source installs. CI runs the test suite on all three platforms. It has been validated on macOS with real Qt and PyAV, a standalone app build, and live tuning and WAV recording against a public KiwiSDR.
+
+
+## Installation and guides
+
+Start with the [install and update guide](/docs/kiwisdr-remote/). For the built-in decoder and file reception, see [Remote Data Decoding and FLAMP](/docs/kiwisdr-remote-data/). For routing audio to an external decoder, see the [virtual audio cable guide](/docs/virtual-audio/).
+
+## Privacy Policy
+
+The app connects to your selected remote KiwiSDR and makes no other outbound connections to third-party services. It sends no telemetry or recordings to the developer. Recordings are saved to the folder you select.
+
+## Support Policy
+
+Use [GitHub Issues](https://github.com/jeffreycentex/kiwisdr-remote-client/issues) for help, bug reports, and feature requests. Include the app version, OS, and steps to reproduce the problem. Remove passwords and private receiver addresses before posting.

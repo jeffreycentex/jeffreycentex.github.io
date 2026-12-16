@@ -2,6 +2,8 @@
 title: ICOM Remote for iOS
 tagline: Control an Icom IC-7300MK2 or IC-705 from an iPhone or iPad, with remote voice, WAV recording, and a layout optimized for iPhone Duo.
 repo: https://github.com/jeffreycentex/icom-remote-ios-next
+docs: icom-remote-ios
+docsLabel: Operating guide
 order: 25
 platforms: [iOS, iPadOS]
 tags: [Swift, SwiftUI, RS-BA1, Icom]

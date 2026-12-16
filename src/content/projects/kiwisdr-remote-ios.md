@@ -2,6 +2,8 @@
 title: KiwiSDR Remote for iOS
 tagline: Find public KiwiSDR receivers on a map, tune in, watch the waterfall, and record audio from your iPhone or iPad.
 repo: https://github.com/jeffreycentex/kiwisdr-remote-ios
+docs: kiwisdr-remote-ios
+docsLabel: Operating guide
 order: 35
 platforms: [iOS, iPadOS, Apple silicon Mac]
 tags: [Swift, SwiftUI, KiwiSDR, SDR]

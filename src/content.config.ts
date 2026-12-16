@@ -36,7 +36,8 @@ const projects = defineCollection({
     title: z.string(),
     tagline: z.string(),
     repo: z.string().url(),
-    docs: z.string().optional(), // slug of the install guide in the docs collection
+    docs: z.string().optional(), // slug in the docs collection
+    docsLabel: z.string().default('Install guide'),
     tags: z.array(z.string()).default([]),
     platforms: z.array(z.string()).default([]),
     license: z.string().optional(),

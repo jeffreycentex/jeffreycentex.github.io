@@ -1,24 +1,21 @@
 ---
-title: KiwiSDR Remote data decoding and FLAMP
-description: Use the built-in MFSK and Contestia decoder, RSID auto-detection, audio-file decoding and FLAMP file reception in KiwiSDR Remote Client.
+title: Remote Data Decoding and FLAMP
+description: Use the built-in MFSK and Contestia decoder, RSID auto-detection, audio-file decoding and FLAMP file reception in KiwiSDR Remote Client and Icom Remote Client Next.
 section: Software
 order: 15
-repo: https://github.com/jeffreycentex/kiwisdr-remote-client/tree/main
 ---
 
-The **Data** and **FLAMP** tabs in [KiwiSDR Remote Client](/docs/kiwisdr-remote/) (the `main` branch) decode digital text and receive files straight from receiver audio, with no fldigi installation and no virtual audio cable. To install the app, see the [install guide](/docs/kiwisdr-remote/). For screenshots, see the [project overview](/projects/kiwisdr-remote/).
-
-The client is **receive-only**.
+The desktop versions of [KiwiSDR Remote Client](/projects/kiwisdr-remote/) and [Icom Remote Client Next](/projects/icom-remote/) share the same receive workflow. Use **Data** to decode text and **FLAMP** to assemble received files from live audio or a recording.
 
 ## Before you start
 
 - The decoder is bundled in packaged builds. For a source install, build it once with `python build_decoder.py` (`--cc gcc --cxx g++` in an MSYS2 UCRT64 shell on Windows).
-- Connect to a receiver (try [mine](http://newbraunfels.proxy.kiwisdr.com:8073)), tune on **Listen**, normally in **USB**, and choose a bandwidth that includes the whole digital signal.
+- Tune on **Listen** in KiwiSDR Remote or **Radio** in Icom Remote. Start with **USB** (or **USB-D** on Icom) and select a passband that covers the full signal.
 - On **DSP**, turn **Auto Notch** and **Noise Reduction** **off**. Those receiver-side filters still change the audio the decoder sees.
 
 ## Decode digital text (Data tab)
 
-Supported modes: **MFSK16**, **MFSK32**, **MFSK64** and **Contestia 4-250**. THOR is deferred.
+Supported modes: **MFSK16**, **MFSK32**, **MFSK64** and **Contestia 4-250**.
 
 1. On **Data**, select the mode.
 2. Enter the signal's audio center in **Sweetspot**, in audio Hz. This does **not** change the radio frequency.
@@ -27,7 +24,11 @@ Supported modes: **MFSK16**, **MFSK32**, **MFSK64** and **Contestia 4-250**. THO
 
 You can start decoding before the receiver connects, and the decoder resets its modem state when the receiver reconnects. Mode, sweetspot and squelch are remembered, while decoding starts off.
 
-### Tune from the waterfall
+### What Sweetspot means
+
+**Sweetspot** is the center of the digital signal in the received audio, measured in Hz. For example, if the signal is centered at 1,500 Hz in your audio passband, set Sweetspot to 1500. The dial frequency tunes the radio, while Sweetspot tells the decoder where to listen within that audio.
+
+### Tune from the waterfall (KiwiSDR Remote only)
 
 In USB or LSB, Shift+click a signal on the **Listen** waterfall to retune the receiver so the signal lands at the **Data** tab’s sweetspot. While decoding, a green band shows the frequencies the decoder is listening to.
 
@@ -45,7 +46,7 @@ Select **Audio file**, choose a file and start decoding. Files run through the s
 
 ### What the decoder hears
 
-The decoder takes the Kiwi audio **before** the local Audio Bandpass and Manual Notch filters. Receiver-side Auto Notch and Noise Reduction still affect it.
+The built-in decoder takes receiver audio before computer playback filters. Processing on the receiver itself, including IF filters on Icom and receiver-side notch or noise reduction, can affect decoding.
 
 ## Receive files (FLAMP tab)
 
@@ -71,5 +72,7 @@ Existing files are preserved, and a numbered filename is used when necessary.
 ## Related
 
 - [KiwiSDR Remote install guide](/docs/kiwisdr-remote/)
+- [Icom Remote install guide](/docs/icom-remote/)
+- [Icom Remote DSP](/docs/icom-remote-data/)
 - [HF digital modes](/docs/hf-digital-modes/)
 - [Virtual audio cables](/docs/virtual-audio/)

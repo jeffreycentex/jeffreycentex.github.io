@@ -6,7 +6,7 @@ order: 20
 repo: https://github.com/jeffreycentex/icom-remote-client-next
 ---
 
-How to install Icom Remote Client Next and connect it to a radio. For features and screenshots, see the [project overview](/projects/icom-remote/). For decoding and FLAMP, see [Data decoding and FLAMP](/docs/icom-remote-data/).
+How to install Icom Remote Client Next and connect it to a radio. For features and screenshots, see the [project overview](/projects/icom-remote/). See [Remote Data Decoding and FLAMP](/docs/kiwisdr-remote-data/) for the built-in decoder and [Icom Remote DSP](/docs/icom-remote-data/) for receive filters.
 
 > **Transmit safety.** This app can key your transmitter. Test receive-only first, and transmit only when you are licensed and authorized on that frequency.
 
@@ -32,7 +32,7 @@ Other architectures need a build on that platform. Builds from individual CI run
 
 The releases have no Apple Developer ID signature or notarization and no Windows code-signing certificate, so your OS may block the first launch. Only proceed with a download from the repository's own pages.
 
-- **macOS:** try to open the app, then choose **System Settings → Privacy & Security → Open Anyway**. Allow **Local Network** access for the radio and **Microphone** access for transmit input when asked. Apple describes the process in [Opening an unidentified app](https://support.apple.com/en-us/102445).
+- **macOS:** try to open the app. macOS may block it and offer to move it to Trash. Click **Done** if the prompt offers it, then choose **System Settings → Privacy & Security → Open Anyway** if you trust the download and macOS offers that option. Allow **Local Network** access for the radio and **Microphone** access for transmit input when asked. Apple describes the process in [Opening an unidentified app](https://support.apple.com/en-us/102445).
 - **Windows:** SmartScreen may warn. Review the download's origin and, if you proceed, choose **More info → Run anyway**. Allow the app through the firewall on the network you use to reach the radio.
 - **Linux:** install PortAudio (`sudo apt install libportaudio2` on Debian/Ubuntu), then:
 
@@ -54,8 +54,9 @@ You need **Python 3.12 or newer** and a **C/C++17 compiler** for the native deco
 git clone https://github.com/jeffreycentex/icom-remote-client-next.git
 cd icom-remote-client-next
 git checkout v2.0              # or another release tag
-python -m venv .venv
 ```
+
+Create the environment with `python -m venv .venv` for the pip steps below, or follow the uv steps in this section.
 
 **macOS and Linux:**
 
@@ -83,6 +84,24 @@ python run_icomremote.py
 `python -m icomremote` is an equivalent entry point. For verbose logging use `--debug --log-file icom-debug.log`.
 
 To track the newest work instead of a tag, skip the `git checkout` and run `git pull` on the `main` branch.
+
+### Use uv for the source install
+
+After cloning and entering the repository, use uv to create the environment and install the dependencies. [Install uv](https://docs.astral.sh/uv/getting-started/installation/)
+
+```sh
+uv venv --python 3.12
+uv pip install --require-hashes -r requirements.lock
+```
+
+On macOS and Linux, build the decoder and start the app with the environment’s Python:
+
+```sh
+.venv/bin/python build_decoder.py
+.venv/bin/python run_icomremote.py
+```
+
+On Windows, build in the MSYS2 UCRT64 shell with `.venv/Scripts/python.exe build_decoder.py --cc gcc --cxx g++`. Then launch from PowerShell with `.venv\Scripts\python.exe run_icomremote.py`.
 
 ### Build a standalone app
 
@@ -166,11 +185,19 @@ The selected **Audio from** input is used for both voice and data.
 
 ### Switching between LAN and local USB audio
 
-**DATA MOD → LAN** controls the data transmit source and **DATA OFF MOD → LAN** controls voice. Both checkboxes work while connected: checking saves the current source and selects LAN, and unchecking restores the saved source and confirms it on the radio. Receive audio keeps playing, and the client releases PTT before changing a source.
+**MOD** means modulation, or the audio the radio puts on the air when you transmit. On the IC-7300MK2, **DATA MOD** picks the transmit audio input when the radio’s **DATA** mode is on, such as USB-D. **DATA OFF MOD** picks the input when **DATA** mode is off, such as plain USB. The radio’s DATA indicator determines which setting applies. PTT keys the radio, and the selected input supplies the audio. [IC-7300MK2 manual, MOD Input](https://www.icomeurope.com/wp-content/uploads/2026/02/IC-7300MK2_ENG_IM_Basic_1.pdf#page=57)
 
-For remote voice with data from a computer on the radio's USB port, use **DATA OFF MOD = LAN** and **DATA MOD = USB**. Leave the voice checkbox checked and uncheck the data checkbox. Select DATA mode before transmitting from the local USB program. The client's own data PTT is refused while the radio takes data audio from USB.
+| How you operate | DATA OFF MOD | DATA MOD |
+|---|---|---|
+| Local voice on the radio’s microphone and digital modes from a computer plugged into the radio | **MIC/USB** | **USB** |
+| Remote voice and digital audio through Icom Remote | **LAN** | **LAN** |
+| Remote voice through Icom Remote and digital audio from a computer plugged into the radio | **LAN** | **USB** |
 
-Original values go to `restore.json` before the client changes them, and are restored when you disconnect or quit. If something is uncertain, the record is kept for recovery at the next connection. **Restore now** restores managed sources immediately. A zero **LAN MOD level** triggers a warning, because remote transmit audio would be silent.
+**MIC/USB** enables both the radio’s microphone and its USB audio input for that mode. Use **USB** when the audio should come only from the computer plugged into the radio. Use **LAN** when the desktop client sends audio over the network, whether that audio comes from your computer’s microphone or a virtual cable from a program such as fldigi. The IC-705 uses **WLAN** for the network source.
+
+The **DATA MOD → LAN** and **DATA OFF MOD → LAN** checkboxes work independently. Checking one saves the radio’s current source and selects LAN. Unchecking it restores the saved source. For the mixed setup in the table, make sure **DATA MOD** is already set to **USB** on the radio, then leave its LAN checkbox off. Keep **DATA OFF MOD → LAN** on for remote voice. The client releases PTT before switching sources, and receive audio keeps playing.
+
+Under **After disconnect**, **What is on radio** restores the original source for each setting by default. You can choose a specific source instead if you want the radio ready for the next operator or the local USB computer. The client keeps the original settings in `restore.json` for recovery on reconnect if restoration cannot be confirmed. **Restore now** applies the saved sources immediately. A zero **LAN MOD** level can leave remote transmit audio silent.
 
 ### Power and tuning
 
@@ -265,6 +292,15 @@ source .venv/bin/activate
 python -m pip install --require-hashes -r requirements.lock
 python build_decoder.py
 ```
+
+For a uv source install, switch to `main` and pull as above. Then refresh dependencies and rebuild the native decoder:
+
+```sh
+uv pip install --require-hashes -r requirements.lock
+.venv/bin/python build_decoder.py
+```
+
+On Windows, use the MSYS2 UCRT64 decoder build command from the source install steps.
 
 For a packaged app, download the newer release archive.
 
