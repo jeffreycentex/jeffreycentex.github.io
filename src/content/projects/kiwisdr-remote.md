@@ -1,40 +1,42 @@
 ---
 title: KiwiSDR Remote Client
 tagline: An open-source, receive-only client for KiwiSDR receivers. Listen on two devices at once, record, decode MFSK and Contestia, receive FLAMP files, and drive fldigi, WSJT-X or JS8Call.
-repo: https://github.com/jeffreycentex/kiwisdr-remote-client/tree/digitalmodes
+repo: https://github.com/jeffreycentex/kiwisdr-remote-client/tree/main
 docs: kiwisdr-remote
 order: 10
 platforms: [Windows, macOS, Linux]
 tags: [Python, Qt, KiwiSDR, hamlib, Digital modes, FLAMP]
 license: GPL-3.0-or-later
 screenshots:
-  - src: /img/projects/kiwi-main-window.webp
-    alt: KiwiSDR Remote Listen tab showing receiver connection, tuning modes and Quick Tune presets
-    caption: Listen. Connect to a receiver, set frequency, mode and bandwidth, and use Quick Tune presets.
-  - src: /img/projects/kiwi-audio-tab.webp
+  - src: /img/projects/kiwi-v2-main-window.webp
+    alt: KiwiSDR Remote Listen tab showing receiver connection, Quick Tune presets and the waterfall
+    caption: Listen. Connect to a receiver, use Quick Tune presets, and tune directly from the waterfall.
+  - src: /img/projects/kiwi-v2-audio-tab.webp
     alt: Audio tab showing speakers and BlackHole 2ch enabled, separate gains and recording controls
     caption: Audio. Play to two devices at once with separate gains, and record to WAV or M4A.
-  - src: /img/projects/kiwi-data-tab.webp
+  - src: /img/projects/kiwi-v2-data-tab.webp
     alt: Data tab showing MFSK32 decoding, the audio sweetspot, squelch, decoder quality and decoded text
     caption: Data. Built-in MFSK and Contestia decoding with sweetspot, squelch and a quality meter.
-  - src: /img/projects/kiwi-flamp-tab.webp
+  - src: /img/projects/kiwi-v2-flamp-tab.webp
     alt: FLAMP tab showing a file ready to save and a second transfer waiting for missing blocks
     caption: FLAMP. Files assembled from received blocks, with missing blocks tracked across repeats.
-  - src: /img/projects/kiwi-dsp-tab.webp
+  - src: /img/projects/kiwi-v2-dsp-tab.webp
     alt: DSP tab showing Noise Blanker, Audio Bandpass, Manual Notch, Auto Notch and Noise Reduction
     caption: DSP. Noise blanker, audio bandpass, manual notch, auto notch and noise reduction.
-  - src: /img/projects/kiwi-automation-tab.webp
-    alt: Automation tab showing Hamlib rigctld, the API and session limits
-    caption: Automation. Hamlib rigctld, the HTTP/JSON API and session limits.
+  - src: /img/projects/kiwi-v2-automation-tab.webp
+    alt: Automation tab showing Hamlib rigctld and the local API
+    caption: Automation. Hamlib rigctld and the HTTP/JSON API.
 ---
 
-> This page covers the **`digitalmodes` branch**, which has the current features, screenshots and releases (v0.3 at the time of writing). [Browse the branch on GitHub](https://github.com/jeffreycentex/kiwisdr-remote-client/tree/digitalmodes).
+> **Version 2.0 is available** for Windows, macOS and Linux. The main branch is the source for current development and documentation. [Download v2.0](https://github.com/jeffreycentex/kiwisdr-remote-client/releases/tag/v2.0) · [Changelog](https://github.com/jeffreycentex/kiwisdr-remote-client/blob/main/CHANGELOG.md)
 
 KiwiSDR Remote Client connects to a [KiwiSDR](http://kiwisdr.com) on your local network or over the internet, using the receiver protocol from the KiwiSDR team's [kiwiclient](https://github.com/jks-prv/kiwiclient). Listen through your speakers, send audio over a virtual cable to programs like fldigi or WSJT-X, or do both at once. It is **receive-only**, so there is no transmit path and no PTT to worry about.
 
 It builds on [kiwisdr-remote](https://github.com/jeffreycentex/kiwisdr-remote) and bundles a pinned copy of kiwiclient. To find a receiver, try the [KiwiSDR worldwide map](http://map.kiwisdr.com/), the [receiver list](http://rx.kiwisdr.com/), or [mine in New Braunfels, Texas](http://newbraunfels.proxy.kiwisdr.com:8073).
 
 ## Features
+
+- **Waterfall on Listen.** Click to tune, scroll to zoom, and drag to pan. In USB or LSB, Shift+click places a signal at the Data decoder’s sweetspot. A green band shows where the decoder is listening.
 
 - **Tune** USB, LSB, AM, AMN, AMW and FMN with adjustable bandwidth and receiver-specific frequency limits.
 - **Listen on two devices at once,** with separate gain and clock correction for each. For example, send audio to speakers and to a virtual cable together. Stopping or losing one output leaves the other running.
@@ -46,7 +48,7 @@ It builds on [kiwisdr-remote](https://github.com/jeffreycentex/kiwisdr-remote) a
 - **Quick Tune** buttons (up to 15) loaded from a text file, for example `40m FT8, 7074`.
 - **Hamlib rigctl** on `127.0.0.1:4532` and an **HTTP/JSON API** on `127.0.0.1:7373`, used by tools such as [FLDigi Net Scheduler](/projects/fldigi-net-scheduler/).
 - **Headless mode** with a `ctl` command line to connect, tune and record without loading Qt.
-- **Compact desktop UI:** a 680 × 600 window with Listen, Audio, DSP, Automation, Data, FLAMP and Log tabs. The window position is remembered.
+- **Compact desktop UI:** a 680 × 680 window with Listen, Audio, DSP, Automation, Data, FLAMP and Log tabs. The app follows system light or dark appearance and offers selectable themes.
 
 The bundled decoder engine uses the GPL fldigi modem implementation and needs no fldigi installation or virtual audio cable. THOR is deferred.
 
@@ -66,11 +68,11 @@ The bundled decoder engine uses the GPL fldigi modem implementation and needs no
 3. The built-in Data and FLAMP tabs decode MFSK, Contestia and files directly. Or an external decoder reads the cable and tunes the receiver through rigctld.
 4. Recordings and the API let you automate nets and monitoring.
 
-## What changed recently
+## What’s new in 2.0
 
-- **v0.3:** simultaneous playback to two audio devices with independent gain controls and saved selections.
-- **v0.2:** password encoding fixes, and the entered password is now used for both receiver access and Kiwi's daily IP time-limit exemption.
-- **v0.1 (digitalmodes):** embedded MFSK and Contestia decoding, RSID Auto, audio-file decoding and FLAMP assembly, with the pinned GPL decoder source and automated known-text tests.
+Version 2.0 brings the digital receive features from the preview releases into the main desktop app. The redesigned Listen tab puts Quick Tune beside the tuning controls and the S-meter next to connection status. The waterfall pauses when you switch away from Listen or minimize the app, while audio keeps playing.
+
+This release also adds an Exit button and improves input validation, recording shutdown on errors, and recovery after a receiver reset. [Full changelog](https://github.com/jeffreycentex/kiwisdr-remote-client/blob/main/CHANGELOG.md)
 
 ## Platforms and validation
 

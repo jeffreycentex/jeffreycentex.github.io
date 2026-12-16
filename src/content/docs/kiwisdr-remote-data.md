@@ -3,10 +3,10 @@ title: KiwiSDR Remote data decoding and FLAMP
 description: Use the built-in MFSK and Contestia decoder, RSID auto-detection, audio-file decoding and FLAMP file reception in KiwiSDR Remote Client.
 section: Software
 order: 15
-repo: https://github.com/jeffreycentex/kiwisdr-remote-client/tree/digitalmodes
+repo: https://github.com/jeffreycentex/kiwisdr-remote-client/tree/main
 ---
 
-The **Data** and **FLAMP** tabs in [KiwiSDR Remote Client](/docs/kiwisdr-remote/) (the `digitalmodes` branch) decode digital text and receive files straight from receiver audio, with no fldigi installation and no virtual audio cable. To install the app, see the [install guide](/docs/kiwisdr-remote/). For screenshots, see the [project overview](/projects/kiwisdr-remote/).
+The **Data** and **FLAMP** tabs in [KiwiSDR Remote Client](/docs/kiwisdr-remote/) (the `main` branch) decode digital text and receive files straight from receiver audio, with no fldigi installation and no virtual audio cable. To install the app, see the [install guide](/docs/kiwisdr-remote/). For screenshots, see the [project overview](/projects/kiwisdr-remote/).
 
 The client is **receive-only**.
 
@@ -26,6 +26,10 @@ Supported modes: **MFSK16**, **MFSK32**, **MFSK64** and **Contestia 4-250**. THO
 4. Use **Stop decoding** before you change the mode or sweetspot. **Clear text** clears the display.
 
 You can start decoding before the receiver connects, and the decoder resets its modem state when the receiver reconnects. Mode, sweetspot and squelch are remembered, while decoding starts off.
+
+### Tune from the waterfall
+
+In USB or LSB, Shift+click a signal on the **Listen** waterfall to retune the receiver so the signal lands at the **Data** tab’s sweetspot. While decoding, a green band shows the frequencies the decoder is listening to.
 
 ### Squelch and quality
 

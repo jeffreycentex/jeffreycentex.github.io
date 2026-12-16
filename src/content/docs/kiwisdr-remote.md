@@ -1,12 +1,12 @@
 ---
 title: KiwiSDR Remote Client install guide
-description: Download or build KiwiSDR Remote Client from the digitalmodes branch, then set up audio, rig control, recording, the API and headless mode.
+description: Download or build KiwiSDR Remote Client from the main branch, then set up audio, rig control, recording, the API and headless mode.
 section: Software
 order: 10
-repo: https://github.com/jeffreycentex/kiwisdr-remote-client/tree/digitalmodes
+repo: https://github.com/jeffreycentex/kiwisdr-remote-client/tree/main
 ---
 
-How to install KiwiSDR Remote Client (the **`digitalmodes` branch**) and connect it to a receiver and a decoder. For features and screenshots, see the [project overview](/projects/kiwisdr-remote/). For the Data and FLAMP tabs, see [KiwiSDR Remote data decoding and FLAMP](/docs/kiwisdr-remote-data/).
+How to install KiwiSDR Remote Client (the **`main` branch**) and connect it to a receiver and a decoder. For features and screenshots, see the [project overview](/projects/kiwisdr-remote/). For the Data and FLAMP tabs, see [KiwiSDR Remote data decoding and FLAMP](/docs/kiwisdr-remote-data/).
 
 ## Before you start
 
@@ -17,7 +17,7 @@ How to install KiwiSDR Remote Client (the **`digitalmodes` branch**) and connect
 
 ## Option 1: Download a release
 
-Open the [Releases page](https://github.com/jeffreycentex/kiwisdr-remote-client/releases) and download the archive for your system (the Build workflow publishes them when a `v*` tag is released, for example `v0.3`):
+Download the archive for your system from the [v2.0 release](https://github.com/jeffreycentex/kiwisdr-remote-client/releases/tag/v2.0).
 
 | Platform | Asset | What's inside |
 |---|---|---|
@@ -32,7 +32,7 @@ macOS builds are ad-hoc signed and not notarized, so macOS may block the first l
 ## Option 2: Run from source
 
 ```bash
-git clone -b digitalmodes https://github.com/jeffreycentex/kiwisdr-remote-client.git
+git clone -b main https://github.com/jeffreycentex/kiwisdr-remote-client.git
 cd kiwisdr-remote-client
 python -m venv .venv
 source .venv/bin/activate          # Windows PowerShell: .venv\Scripts\Activate.ps1
@@ -80,6 +80,16 @@ The pinned kiwiclient sources are already included. Use `python fetch_kiwiclient
 2. On **Listen**, set the frequency in kHz, the mode and the bandwidth.
 3. On **Audio**, choose an output under **Play to**. Turn on **Also play to** to send the same audio to a second device, for example your speakers and `BlackHole 2ch`. Each output has its own gain and remembers its selection.
 4. To record, open **Audio → Record to file**, choose a format and folder, and click **Record**. **Open** reveals the folder.
+
+### Waterfall
+
+On **Listen**, click the waterfall to tune, scroll to zoom, or drag to pan. In USB or LSB, Shift+click moves the selected signal to the Data decoder’s sweetspot. Use **Speed** and **Levels** to adjust the display.
+
+The waterfall pauses when you turn it off, stay on another tab for about five seconds, or minimize the window. It resumes on **Listen** and keeps its zoom through a reconnect.
+
+### Appearance
+
+The **Theme** selector follows the system’s light or dark appearance by default. You can also choose a theme directly. On the first launch after upgrading, saved window sizes reset to the new 680 × 680 default.
 
 ### Quick Tune presets
 
@@ -142,13 +152,15 @@ python run_kiwiremote.py ctl record-stop
 python run_kiwiremote.py ctl disconnect
 ```
 
-The API is always on in headless mode. In the GUI, enable it on the **Automation** tab (default `127.0.0.1:7373`). Everything shares one tuning and recording state. The [API reference](https://github.com/jeffreycentex/kiwisdr-remote-client/blob/digitalmodes/docs/API.md) lists endpoints, authentication, error codes and filename templates.
+The API is always on in headless mode. In the GUI, enable it on the **Automation** tab (default `127.0.0.1:7373`). Everything shares one tuning and recording state. The [API reference](https://github.com/jeffreycentex/kiwisdr-remote-client/blob/main/docs/API.md) lists endpoints, authentication, error codes and filename templates.
 
 ## Recording
 
 Choose **WAV** or **M4A/MP4** (needs PyAV). WAV rotates at 1 GiB, and a sample-rate change starts a new part. Filenames are reserved atomically, so existing recordings are never replaced. WAV fills reconnect gaps with silence, up to 30 minutes per gap, and M4A/MP4 uses mono AAC at 48 kHz and 64 kbit/s without gap silence. If storage can't keep up, recording stops with an error instead of dropping audio silently.
 
 ## Session limits
+
+The session countdown appears in the status bar.
 
 - Sessions without a receiver password end after **45 minutes** by default. Passworded sessions have no limit.
 - A periodic reset disconnects for 15 seconds every 120 minutes and keeps a running recording. Local receivers (loopback, private or link-local) are exempt.
@@ -164,7 +176,8 @@ Choose **WAV** or **M4A/MP4** (needs PyAV). WAV rotates at 1 GiB, and a sample-r
 
 ```bash
 cd kiwisdr-remote-client
-git pull
+git switch main
+git pull --ff-only
 source .venv/bin/activate
 python -m pip install -r requirements.txt
 python build_decoder.py
