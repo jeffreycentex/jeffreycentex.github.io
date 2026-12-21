@@ -17,7 +17,7 @@ How to install KiwiSDR Remote Client (the **`main` branch**) and connect it to a
 
 ## Option 1: Download a release
 
-Download the archive for your system from the [v2.0 release](https://github.com/jeffreycentex/kiwisdr-remote-client/releases/tag/v2.0).
+Download the archive for your system from the [v2.0.2 release](https://github.com/jeffreycentex/kiwisdr-remote-client/releases/tag/v2.0.2).
 
 | Platform | Asset | What's inside |
 |---|---|---|
@@ -107,19 +107,19 @@ The waterfall pauses when you turn it off, stay on another tab for about five se
 
 ### Appearance
 
-The **Theme** selector follows the system’s light or dark appearance by default. You can also choose a theme directly. On the first launch after upgrading, saved window sizes reset to the new 680 × 680 default.
+The **Theme** menu follows the system’s light or dark appearance by default. You can also choose a theme directly. On the first launch after upgrading, saved window sizes reset to the new 680 × 680 default.
 
 ### Quick Tune presets
 
-Choose **File → Edit quick-tune presets…** to open `quicktune.txt`. On macOS it is at `~/Library/Preferences/KiwiSDR Remote/quicktune.txt`. Add one `name, frequency in kHz` per line:
+Open **Presets → Edit presets…** to manage up to 20 presets. A preset always sets the frequency and can also set the mode. **Import presets…** and **Export presets…** work with text or CSV files. The default file on macOS is `~/Library/Preferences/KiwiSDR Remote/quicktune.txt`.
 
 ```text
-# Name, frequency in kHz
-40m FT8, 7074
-WWV, 10000
+# Name, frequency in kHz[, mode]
+40m FT8, 7074, USB
+WWV, 10000, AM
 ```
 
-Up to 15 buttons appear, with labels up to 10 characters. A button changes only the frequency. Saving the file updates the buttons while the app runs, and deleting it hides them.
+Labels can be up to 10 characters. The Listen tab displays five presets per row. Use **File → Exit** to disconnect and save settings.
 
 ### Keyboard shortcuts
 

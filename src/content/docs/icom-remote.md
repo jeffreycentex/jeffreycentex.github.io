@@ -53,7 +53,7 @@ You need **Python 3.12 or newer** and a **C/C++17 compiler** for the native deco
 ```sh
 git clone https://github.com/jeffreycentex/icom-remote-client-next.git
 cd icom-remote-client-next
-git checkout v2.0              # or another release tag
+git checkout v2.0.1              # or another release tag
 ```
 
 Create the environment with `python -m venv .venv` for the pip steps below, or follow the uv steps in this section.
@@ -133,15 +133,16 @@ On the IC-705, these settings are under **Menu → Set → WLAN Set → Remote S
 
 ### Frequency presets
 
-**Import presets…** loads up to 15 buttons from a text file, one `name, frequency in kHz` per line, with names up to 10 characters. Blank lines and lines starting with `#` are ignored.
+Use **Presets → Edit presets…** to manage up to 15 presets. Use **Import presets…** to load a file or **Export presets…** to save a copy. The default is `quicktune.txt` in the [state directory](#settings-and-logs). Labels can be up to 10 characters.
 
 ```text
-40m Voice, 7110
-40m FT8, 7074
-20m FT8, 14074
+# Name, frequency in kHz[, mode[, offset[, tone]]]
+40m Voice, 7110, LSB
+40m FT8, 7074, USB-D
+2m Rptr, 146940, FM, -600, 88.5
 ```
 
-The file is remembered and watched for changes. The default is `quicktune.txt` in the [state directory](#settings-and-logs). A preset changes only the frequency.
+An entry with just a label and frequency keeps the current mode and filter. FM presets can also set a repeater offset in kHz and a CTCSS or DCS tone. Use the **Theme** menu for appearance and **File → Exit** to close the app.
 
 **Remember password** saves the radio password in unencrypted local settings. The API token is also saved there. Preferences are saved on exit.
 
@@ -207,7 +208,7 @@ Under **After disconnect**, **What is on radio** restores the original source fo
 
 ### Hamlib rigctld
 
-Enable the CAT server and use **127.0.0.1:4532** from programs on the same computer. It accepts only loopback connections, so use an authenticated tunnel for other computers.
+On **Automation**, enable the Hamlib rigctld server and use **127.0.0.1:4532** from programs on the same computer. It accepts only loopback connections, so use an authenticated tunnel for other computers.
 
 | Application | Setup |
 |---|---|
@@ -238,7 +239,7 @@ The endpoint reference is in the [API document](https://github.com/jeffreycentex
 
 ## Recording
 
-Choose a folder and **WAV**, **M4A** or **MP4** under **Recording and control**, then click **Record**. WAV is 16-bit PCM at 48 kHz. M4A and MP4 use AAC and need PyAV, which is in the locked dependencies. You can start recording before connecting, and it waits for audio. Enabled computer receive filters are included. Names carry UTC time, frequency and mode, for example `icom_20261123T180000Z_7110.000kHz_USB.wav`. A classic WAV file is limited to 4 GB, about 12 hours.
+Choose a folder and **WAV**, **M4A** or **MP4** under **Audio → Record received audio**, then click **Record**. WAV is 16-bit PCM at 48 kHz. M4A and MP4 use AAC and need PyAV, which is in the locked dependencies. You can start recording before connecting, and it waits for audio. Enabled computer receive filters are included. Names carry UTC time, frequency and mode, for example `icom_20261123T180000Z_7110.000kHz_USB.wav`. A classic WAV file is limited to 4 GB, about 12 hours.
 
 ## Settings and logs
 

@@ -9,30 +9,30 @@ platforms: [iOS, iPadOS, Apple silicon Mac]
 tags: [Swift, SwiftUI, KiwiSDR, SDR]
 license: MIT
 screenshots:
-  - src: /img/projects/kiwi-ios-duo-inner-1-listen.webp
-    alt: KiwiSDR receiver controls and waterfall side by side on the iPhone Duo inner display
+  - src: /img/projects/kiwi-ios-current-duo-inner-1-listen.webp
+    alt: KiwiRemote split layout with waterfall, tuning controls, and presets on the unfolded iPhone Duo
     caption: Split layout on the iPhone Duo inner display.
-  - src: /img/projects/kiwi-ios-iphone-2-finder.webp
-    alt: Receiver Finder map showing public KiwiSDR stations
-    caption: Find public receivers on a map or in a list.
-  - src: /img/projects/kiwi-ios-iphone-1-listen.webp
-    alt: KiwiSDR Listen screen on an iPhone
-    caption: Single-column Listen screen on iPhone.
-  - src: /img/projects/kiwi-ios-duo-outer-1-listen.webp
-    alt: KiwiSDR Listen screen on the iPhone Duo cover display
-    caption: Compact Listen screen on the iPhone Duo cover display.
-  - src: /img/projects/kiwi-ios-ipad-1-listen.webp
-    alt: KiwiSDR receiver controls and waterfall on an iPad
+  - src: /img/projects/kiwi-ios-current-iphone-2-finder.webp
+    alt: Receiver Finder on iPhone showing search, filters, and the public receiver list
+    caption: Find public receivers in a list or switch to Map.
+  - src: /img/projects/kiwi-ios-current-iphone-1-listen.webp
+    alt: KiwiRemote connected to a receiver on iPhone with tuning and audio controls
+    caption: Compact Listen screen on iPhone.
+  - src: /img/projects/kiwi-ios-current-duo-outer-1-listen.webp
+    alt: KiwiRemote on the iPhone Duo cover display
+    caption: Listen screen on the iPhone Duo cover display.
+  - src: /img/projects/kiwi-ios-current-ipad-1-listen.webp
+    alt: KiwiRemote waterfall and Quick Tune presets on iPad
     caption: Split layout on iPad.
-  - src: /img/projects/kiwi-ios-iphone-3-dsp.webp
-    alt: KiwiSDR signal processing and audio filter controls
-    caption: Receiver and audio DSP controls.
-  - src: /img/projects/kiwi-ios-iphone-4-quicktune.webp
-    alt: Quick Tune preset editor on iPhone
-    caption: Edit Quick Tune presets and exchange preset files with the desktop client.
-  - src: /img/projects/kiwi-ios-iphone-5-recordings.webp
-    alt: KiwiSDR Remote recordings list on iPhone
-    caption: Browse audio recordings in the app.
+  - src: /img/projects/kiwi-ios-current-iphone-3-dsp.webp
+    alt: Receiver and local audio filter settings on iPhone
+    caption: DSP controls for the receiver and local playback.
+  - src: /img/projects/kiwi-ios-current-iphone-4-quicktune.webp
+    alt: KiwiRemote Quick Tune editor showing named presets with frequencies and modes
+    caption: Quick Tune preset editor in the current source build.
+  - src: /img/projects/kiwi-ios-current-iphone-5-recordings.webp
+    alt: KiwiRemote recordings list showing WAV and M4A files with playback and share controls
+    caption: Play or share saved recordings.
 ---
 
 KiwiSDR Remote for iOS is a native SwiftUI companion to the [desktop client](/projects/kiwisdr-remote/). Connect directly to a KiwiSDR receiver you already use, or find a public station through the Receiver Finder map or list and save it to your favorites.
@@ -40,16 +40,16 @@ KiwiSDR Remote for iOS is a native SwiftUI companion to the [desktop client](/pr
 ## What you can do
 
 - Tune and listen in USB, LSB, AM, AMN, AMW, and FMN. Tap the waterfall to tune, zoom in to inspect signals, and use the noise reduction and audio filters.
-- Save up to 15 Quick Tune presets and import or export the desktop client’s preset file.
+- Save Quick Tune presets and import or export the desktop client’s preset file. The current source adds CW reception and expands the editor to 21 slots with optional mode recall.
 - Record audio as WAV or M4A. Recordings are available in Files.
 - Keep listening in the background, with Lock Screen controls and Live Activity status.
 - Use a split layout with the waterfall on the iPhone Duo inner display and iPad. The app uses a single column on iPhone and the Duo cover display.
 
-The app requires iOS or iPadOS 27.1 or later and also runs on Apple silicon Macs as a Designed for iPad app.
+The app requires iOS or iPadOS 27.1 or later. The App Store also lists compatibility with Apple silicon Macs running macOS 27.2 or later.
 
-## TestFlight testers wanted
+## Get the app
 
-Want to try the app? [Email me to request a TestFlight invite](mailto:jeffrey@jeffreyrandow.org?subject=KiwiSDR%20Remote%20TestFlight). Include the email address you use with TestFlight so I can add you to the group.
+KiwiSDR Remote for iOS is available free as **KiwiRemote**. [Download from the App Store](https://apps.apple.com/app/kiwiremote/id6841290322)
 
 ## Privacy Policy
 
@@ -57,7 +57,7 @@ KiwiSDR Remote does not collect, track, sell, or share personal data. It uses no
 
 The app connects directly to the KiwiSDR receiver you enter or select. Receiver Finder downloads and caches the public receiver directory from `rx.linkfanel.net`. If you tap **Near me**, the app uses approximate location on your device to sort receivers and does not send that location to the developer or receiver directory. If you search for a place by name, Apple MapKit resolves your search to coordinates.
 
-If you email me for a TestFlight invite, I use the address you provide to send the invitation through Apple TestFlight. [Repository privacy policy](https://github.com/jeffreycentex/kiwisdr-remote-ios/blob/main/PRIVACY.md)
+[Repository privacy policy](https://github.com/jeffreycentex/kiwisdr-remote-ios/blob/main/PRIVACY.md)
 
 ## Support
 

@@ -8,27 +8,27 @@ platforms: [Windows, macOS, Linux]
 tags: [Python, Qt, KiwiSDR, hamlib, Digital modes, FLAMP]
 license: GPL-3.0-or-later
 screenshots:
-  - src: /img/projects/kiwi-v2-main-window.webp
+  - src: /img/projects/kiwi-v202-main-window.webp
     alt: KiwiSDR Remote Listen tab showing receiver connection, Quick Tune presets and the waterfall
     caption: Listen. Connect to a receiver, use Quick Tune presets, and tune directly from the waterfall.
-  - src: /img/projects/kiwi-v2-audio-tab.webp
+  - src: /img/projects/kiwi-v202-audio-tab.webp
     alt: Audio tab showing speakers and BlackHole 2ch enabled, separate gains and recording controls
     caption: Audio. Play to two devices at once with separate gains, and record to WAV or M4A.
-  - src: /img/projects/kiwi-v2-data-tab.webp
+  - src: /img/projects/kiwi-v202-data-tab.webp
     alt: Data tab showing MFSK32 decoding, the audio sweetspot, squelch, decoder quality and decoded text
     caption: Data. Built-in MFSK and Contestia decoding with sweetspot, squelch and a quality meter.
-  - src: /img/projects/kiwi-v2-flamp-tab.webp
+  - src: /img/projects/kiwi-v202-flamp-tab.webp
     alt: FLAMP tab showing a file ready to save and a second transfer waiting for missing blocks
     caption: FLAMP. Files assembled from received blocks, with missing blocks tracked across repeats.
-  - src: /img/projects/kiwi-v2-dsp-tab.webp
+  - src: /img/projects/kiwi-v202-dsp-tab.webp
     alt: DSP tab showing Noise Blanker, Audio Bandpass, Manual Notch, Auto Notch and Noise Reduction
     caption: DSP. Noise blanker, audio bandpass, manual notch, auto notch and noise reduction.
-  - src: /img/projects/kiwi-v2-automation-tab.webp
+  - src: /img/projects/kiwi-v202-automation-tab.webp
     alt: Automation tab showing Hamlib rigctld and the local API
     caption: Automation. Hamlib rigctld and the HTTP/JSON API.
 ---
 
-> **Version 2.0 is available** for Windows, macOS and Linux. The main branch is the source for current development and documentation. [Download v2.0](https://github.com/jeffreycentex/kiwisdr-remote-client/releases/tag/v2.0) · [Changelog](https://github.com/jeffreycentex/kiwisdr-remote-client/blob/main/CHANGELOG.md)
+> **Version 2.0.2 is available** for Windows, macOS and Linux. The main branch is the source for current development and documentation. [Download v2.0.2](https://github.com/jeffreycentex/kiwisdr-remote-client/releases/tag/v2.0.2) · [Changelog](https://github.com/jeffreycentex/kiwisdr-remote-client/blob/main/CHANGELOG.md)
 
 KiwiSDR Remote Client connects to a [KiwiSDR](http://kiwisdr.com) on your local network or over the internet, using the receiver protocol from the KiwiSDR team's [kiwiclient](https://github.com/jks-prv/kiwiclient). Listen through speakers, route audio to fldigi or WSJT-X through a virtual cable, or do both at once. You can also control tuning and mode through Hamlib rigctl. [Virtual audio cable guide](/docs/virtual-audio/) It is **receive-only**, so there is no transmit path and no PTT to worry about.
 
@@ -45,7 +45,7 @@ To find a receiver, try the [KiwiSDR worldwide map](http://map.kiwisdr.com/), th
 - **Receive FLAMP files,** with CRC checking, missing-block tracking across repeated transmissions, BASE64/128/256 and LZMA support, and automatic or manual saving.
 - **Record** native-rate mono WAV, or AAC in M4A/MP4 when PyAV is installed. Existing recordings are never intentionally replaced.
 - **Filter:** KiwiSDR noise blanker, auto notch and noise reduction, plus a local bandpass and manual notch.
-- **Quick Tune** buttons (up to 15) loaded from a text file, for example `40m FT8, 7074`.
+- **Quick Tune** supports up to 20 presets with an optional mode. Edit, import, or export them from the **Presets** menu.
 - **Hamlib rigctl** on `127.0.0.1:4532` and an **HTTP/JSON API** on `127.0.0.1:7373`, used by tools such as [FLDigi Net Scheduler](/projects/fldigi-net-scheduler/).
 - **Headless mode** with a `ctl` command line to connect, tune and record without loading Qt.
 - **Compact desktop UI:** a 680 × 680 window with Listen, Audio, DSP, Automation, Data, FLAMP and Log tabs. The app follows system light or dark appearance and offers selectable themes.
@@ -75,9 +75,9 @@ The bundled decoder engine uses the GPL fldigi modem implementation and needs no
 
 ## Changelog
 
-Version 2.0 brings the digital receive features from the preview releases into the main desktop app. The redesigned Listen tab puts Quick Tune beside the tuning controls and the S-meter next to connection status. The waterfall pauses when you switch away from Listen or minimize the app, while audio keeps playing.
+**2.0.2** adds a preset editor, import and export, and room for 20 presets. **Theme** and **File → Exit** now live in the menu bar. The Listen tab has larger tuning controls, a full-width signal meter, a text-labeled connection indicator, and clearer contrast across themes.
 
-This release also adds an Exit button and improves input validation, recording shutdown on errors, and recovery after a receiver reset. [Full changelog](https://github.com/jeffreycentex/kiwisdr-remote-client/blob/main/CHANGELOG.md)
+**2.0.1** improves compatibility with KiwiSDR proxy connections. **2.0** added the interactive waterfall and brought the digital decoder and FLAMP reception into the main release. [Full changelog](https://github.com/jeffreycentex/kiwisdr-remote-client/blob/main/CHANGELOG.md)
 
 ## Platforms and validation
 

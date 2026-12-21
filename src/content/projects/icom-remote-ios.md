@@ -9,21 +9,24 @@ platforms: [iOS, iPadOS]
 tags: [Swift, SwiftUI, RS-BA1, Icom]
 license: GPL-3.0-or-later
 screenshots:
-  - src: /img/projects/icom-ios-duo-inner.webp
-    alt: Dark two-column radio controls on the iPhone Duo inner display
-    caption: "iPhone Duo inner display. Tuning and push-to-talk on the left, meters and Quick Tune presets on the right."
-  - src: /img/projects/icom-ios-iphone-duo-outer.webp
-    alt: Compact radio controls and push-to-talk on the iPhone Duo outer display
-    caption: "iPhone Duo outer display. A compact layout keeps push-to-talk at the bottom."
-  - src: /img/projects/icom-ios-ipad-pro-13-portrait.webp
-    alt: Portrait tablet layout with meters, Quick Tune presets and push-to-talk
-    caption: "13-inch iPad Pro portrait layout preview."
-  - src: /img/projects/icom-ios-iphone-18-pro-portrait.webp
-    alt: Portrait phone layout with tuning, meters and a push-to-talk bar
-    caption: "iPhone 18 Pro portrait layout preview."
-  - src: /img/projects/icom-ios-iphone-18-pro-max-portrait.webp
-    alt: Portrait phone layout with tuning, meters and Quick Tune
-    caption: "iPhone 18 Pro Max portrait layout preview."
+  - src: /img/projects/icom-ios-current-iphone-duo-unfolded-01-dashboard-dark.webp
+    alt: Icom Remote dashboard on the unfolded iPhone Duo
+    caption: Unfolded iPhone Duo dashboard in Dark Mode.
+  - src: /img/projects/icom-ios-current-iphone-duo-01-dashboard-dark.webp
+    alt: Radio controls on the iPhone Duo cover display
+    caption: Compact iPhone Duo dashboard.
+  - src: /img/projects/icom-ios-current-ipad-13-02-dashboard-light.webp
+    alt: Icom Remote dashboard on a 13-inch iPad
+    caption: 13-inch iPad dashboard in Light Mode.
+  - src: /img/projects/icom-ios-current-iphone-6.9-01-dashboard-dark.webp
+    alt: Icom Remote dashboard on a 6.9-inch iPhone
+    caption: 6.9-inch iPhone dashboard in Dark Mode.
+  - src: /img/projects/icom-ios-current-iphone-6.9-05-vfo-split-repeater.webp
+    alt: VFO, split, duplex and repeater settings for Icom Remote
+    caption: VFO, split, duplex and repeater controls.
+  - src: /img/projects/icom-ios-current-iphone-6.9-06-recording.webp
+    alt: Recording and export controls for Icom Remote
+    caption: WAV recording and file export controls.
 ---
 
 I built ICOM Remote for iOS so I could join Air Force MARS nets from my iPhone when I was away from the house or office. The app connects directly to the IC-7300MK2 or IC-705 over the radio's RS-BA1 network interface.
@@ -36,6 +39,10 @@ I built ICOM Remote for iOS so I could join Air Force MARS nets from my iPhone w
 - Use a two-column layout on the iPhone Duo inner display, with a compact layout on the outer display.
 
 I've tested the app on an **iPhone Duo** and **iPad mini**. The current build focuses on voice, recording and radio control. It doesn't include fldigi decoding or FLAMP file handling.
+
+## In the current source build
+
+The app supports CW on both radios and WFM on the IC-705. Tap the frequency readout to edit it inline, and use **Keep Screen Awake** to keep the display on while connected in the foreground. Dark Mode has clearer contrast on the radio and transmit controls. [Changelog](https://github.com/jeffreycentex/icom-remote-ios-next/blob/main/CHANGELOG.md)
 
 ## Try it on TestFlight
 

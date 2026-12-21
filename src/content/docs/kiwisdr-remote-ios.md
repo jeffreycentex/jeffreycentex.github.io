@@ -6,11 +6,11 @@ order: 17
 repo: https://github.com/jeffreycentex/kiwisdr-remote-ios
 ---
 
-KiwiSDR Remote is a receive-only app for iOS and iPadOS 27.1 or later. It also runs on Apple silicon Macs as a Designed for iPad app.
+KiwiSDR Remote is a receive-only app for iOS and iPadOS 27.1 or later. It is listed as **KiwiRemote**. [Download from the App Store](https://apps.apple.com/app/kiwiremote/id6841290322)
 
 ## Connect to a receiver
 
-1. Open **Listen**. In the compact layout, use the address field in the connection panel. In the split layout, open the gear in the connection panel.
+1. Open **Listen**. In the compact layout, use the address field in the connection panel. In the split layout, open **Settings** from the gear in the connection panel.
 2. Enter the hostname or IP address followed by the port, such as `kiwi.example.net:8073`. If the owner gives you an HTTPS address, enter it as provided, including `https://`.
 3. Enter the **receiver password** only if the owner requires it. The **time-limit exemption password** is a separate credential the owner can provide. Leave either field blank when it doesn't apply.
 4. Tap **Connect**. If Apple asks for **Local Network** access for a LAN receiver, allow it. You can change that permission in **Settings → Privacy & Security → Local Network**.
@@ -20,8 +20,6 @@ KiwiSDR Remote is a receive-only app for iOS and iPadOS 27.1 or later. It also r
 ## Find public receivers
 
 Tap the magnifying glass to open **Find a receiver**. Browse the list or map, then choose a station. Use the star to save a favorite for later. You can sort by distance from **Near me**, a place name, a Maidenhead grid square, or coordinates. **Near me** uses your location with permission. Filters can show free channels, set a minimum SNR, or limit results to stations that cover your current frequency.
-
-![Receiver Finder map in KiwiSDR Remote](/img/projects/kiwi-ios-iphone-2-finder.webp)
 
 ## Tune and listen
 
@@ -33,7 +31,7 @@ Tap the frequency to enter a value in kHz, or include units, such as `7.074 MHz`
 | AM / AMN / AMW | AM broadcast or other AM signals. The narrow filter helps reject nearby signals, while the wide filter can sound better on a clear channel. |
 | FMN | Narrowband FM signals within the receiver’s tuning range. |
 
-**Quick Tune** presets recall a frequency. Tap **Edit** to add, rename, reorder, or delete up to 15 presets. You can import or export the desktop client’s `quicktune.txt` file.
+**Quick Tune** presets recall saved frequencies. Tap **Edit** to manage them or exchange a `quicktune.txt` file with the desktop client. In the current source build, Quick Tune supports 21 slots and optional mode recall. You can also long-press an individual preset or import and export from **Settings**.
 
 The audio route picker lets you choose the speaker, wired headphones, or Bluetooth. Audio can continue when the screen locks. Lock Screen play and pause reconnect and disconnect, and next and previous step through Quick Tune. On supported iPhones, the Live Activity shows session information such as signal strength and recording time.
 

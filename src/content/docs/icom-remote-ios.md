@@ -20,11 +20,13 @@ Start on the same local network to verify setup. For remote access, use a VPN ra
 
 ## Tune and monitor
 
-- Enter a frequency in **Set kHz**, or use **−** and **+** with the selected tuning step.
+- Tap the frequency readout to enter a value, or use **−** and **+** with the selected tuning step. Current source builds accept kHz by default and also recognize Hz, kHz, and MHz suffixes.
 - Use **VFO A/B** to choose the active VFO. **A = B** equalizes the two VFOs and **A ↔ B** swaps them.
 - **USB**, **LSB**, **AM**, and **FM** select the operating mode. **DATA** switches the radio into or out of its data variant. **FIL1–FIL3** select the radio’s configured IF filter presets. Their widths depend on your radio’s settings and mode.
 - Use **Quick Tune** to recall a preset. Long-press a preset to edit it or save the current frequency and mode. The preset editor lets you choose whether to recall mode, DATA, and filter along with the frequency.
 - **Signal** shows receive strength. **Output** and **SWR** help you monitor transmit power and antenna match. **TX Power** sets the requested output, while **RF Gain** controls receiver sensitivity. Speaker volume adjusts playback on your device.
+
+The current source build adds **CW** on both radios and **WFM** on the IC-705. Voice PTT stays locked in those modes. Turn **Keep Screen Awake** off in Settings if you want the screen to lock during background listening.
 
 ## Choose receive and transmit settings
 

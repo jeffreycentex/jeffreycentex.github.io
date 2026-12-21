@@ -8,33 +8,33 @@ platforms: [Windows, macOS, Linux]
 tags: [Python, PySide6, RS-BA1, Icom, Digital modes, FLAMP]
 license: GPL-3.0-or-later
 screenshots:
-  - src: /img/projects/icom-v2-macos.webp
+  - src: /img/projects/icom-v201-macos.webp
     alt: Icom Remote Next Radio tab on macOS showing connection, tuning, filters, presets and meters
     caption: Radio tab in the Light theme, with VFO controls, presets and signal, output and SWR meters.
-  - src: /img/projects/icom-v2-dark.webp
+  - src: /img/projects/icom-v201-dark.webp
     alt: Icom Remote Next Radio tab in the Dark theme
-    caption: The Radio tab in the Dark theme. System appearance and several named themes are also available.
-  - src: /img/projects/icom-v2-audio.webp
+    caption: The Radio tab in Catppuccin Mocha. The Theme menu also supports system appearance.
+  - src: /img/projects/icom-v201-audio.webp
     alt: Audio tab with two receive outputs, transmit input and modulation-source settings
-    caption: Audio tab. Two receive outputs with separate gains, a transmit input, and DATA MOD / DATA OFF MOD switching.
-  - src: /img/projects/icom-v2-data.webp
+    caption: Audio tab. Receive outputs, transmit routing, and recording.
+  - src: /img/projects/icom-v201-data.webp
     alt: Data tab showing demonstration MFSK32 decoded text with quality meter and squelch
     caption: Data tab. Built-in MFSK16/32/64 and Contestia decoding with RSID auto-detection and squelch.
-  - src: /img/projects/icom-v2-flamp.webp
+  - src: /img/projects/icom-v201-flamp.webp
     alt: FLAMP tab showing complete and partial demonstration transfers
     caption: FLAMP tab. Files and messages with retained blocks, missing-block tracking and automatic saving.
-  - src: /img/projects/icom-v2-dsp.webp
+  - src: /img/projects/icom-v201-dsp.webp
     alt: DSP tab with radio noise reduction, noise blanker and notch plus computer bandpass and notch filters
     caption: DSP tab. IC-7300MK2 radio DSP controls and computer bandpass and notch filters.
-  - src: /img/projects/icom-v2-recording-control.webp
-    alt: Recording and control tab showing recording formats and local rig-control servers
-    caption: Recording and control tab. WAV and M4A/MP4 recording, Hamlib rigctld and the HTTP API.
-  - src: /img/projects/icom-v2-log.webp
+  - src: /img/projects/icom-v201-automation.webp
+    alt: Automation tab showing Hamlib rigctld and local HTTP API settings
+    caption: Automation tab. Configure Hamlib rigctld and the local HTTP API.
+  - src: /img/projects/icom-v201-log.webp
     alt: Log tab showing the current session log and export button
     caption: Log tab. Live session log with full export.
 ---
 
-> **Version 2.0 is available** for Windows, macOS and Linux. [Download v2.0](https://github.com/jeffreycentex/icom-remote-client-next/releases/tag/v2.0) or see the [release notes](https://github.com/jeffreycentex/icom-remote-client-next/blob/v2.0/CHANGELOG.md).
+> **Version 2.0.1 is available** for Windows, macOS and Linux. [Download v2.0.1](https://github.com/jeffreycentex/icom-remote-client-next/releases/tag/v2.0.1) or see the [release notes](https://github.com/jeffreycentex/icom-remote-client-next/blob/main/CHANGELOG.md).
 
 Icom Remote Next is a Python implementation of Icom's **RS-BA1 network protocol** for Windows, macOS and Linux. It builds on the protocol work in [kappanhang](https://github.com/nonoo/kappanhang) and wraps it in a desktop interface that connects directly to an **IC-7300MK2 or IC-705** over the radio's built-in LAN or WLAN connection. The radio’s network interface handles the connection directly. You can control the radio through Hamlib rigctl and route audio to external programs. [Virtual audio cable guide](/docs/virtual-audio/)
 
@@ -81,7 +81,8 @@ Connection with other RS-BA1 radios is not guaranteed by the *Auto* profile.
 
 ## Changelog
 
-- **v2.0:** System appearance and selectable themes, more front-panel controls, output and SWR meters, an editable preset table with FM repeater settings, and configurable modulation sources after disconnect. [Full changelog](https://github.com/jeffreycentex/icom-remote-client-next/blob/v2.0/CHANGELOG.md)
+- **v2.0.1.** The menu bar now contains File, Presets, and Theme, including preset export. Recording is on Audio, rig control and the API are on Automation, and the status bar shows radio details.
+- **v2.0:** System appearance and selectable themes, more front-panel controls, output and SWR meters, an editable preset table with FM repeater settings, and configurable modulation sources after disconnect. [Full changelog](https://github.com/jeffreycentex/icom-remote-client-next/blob/main/CHANGELOG.md)
 
 - **v1.2:** Data and FLAMP tabs with a bundled native decoder, two simultaneous receive outputs, connected DATA MOD and DATA OFF MOD switching, TUNE as a toggle with Low Power and Powered Tune, and a Custom receive filter.
 - **v1.1:** DSP tab, Low Power Tune, 15 presets and a Log tab with export.
