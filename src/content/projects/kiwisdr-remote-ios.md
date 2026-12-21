@@ -37,6 +37,10 @@ screenshots:
 
 KiwiSDR Remote for iOS is a native SwiftUI companion to the [desktop client](/projects/kiwisdr-remote/). Connect directly to a KiwiSDR receiver you already use, or find a public station through the Receiver Finder map or list and save it to your favorites.
 
+> **KiwiSDR proxy connection warning**
+>
+> You may have trouble connecting to KiwiSDR receivers on the proxy network. In a December 18 forum post, the proxy operator said they were blocking more than 300 apps on the public KiwiSDR network and that using a blocked app can lead to a 24-hour IP block. I hope we can resolve this soon. I designed this client to be a “good citizen” when it connects to a KiwiSDR host, and I plan to pull my own KiwiSDR from the proxy network soon because of this policy. [More information on the KiwiSDR forum](https://forum.kiwisdr.com/index.php?p=/discussion/3947/christmas-is-cancelled#latest)
+
 ## What you can do
 
 - Tune and listen in USB, LSB, AM, AMN, AMW, and FMN. Tap the waterfall to tune, zoom in to inspect signals, and use the noise reduction and audio filters.
