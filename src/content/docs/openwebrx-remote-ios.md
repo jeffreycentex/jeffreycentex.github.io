@@ -9,11 +9,13 @@ OpenWebRX Remote runs on iOS or iPadOS 27.1 or later. For a TestFlight invitatio
 
 ## Connect to a receiver
 
+Find a public server on [Receiverbook](https://www.receiverbook.de/?type=openwebrx&band=) and copy its address.
+
 1. Tap **Connect** or open **Settings** with the gear. Under **Receiver**, enter the server address. Use the full HTTPS address if the operator provides one. The app needs an address you supply.
 2. Enter a **Magic key** only if the operator requires one for profile changes. Add a name and tap **Save receiver** to keep the station in your list.
 3. Tap **Connect**. To change the address, disconnect first. My planned server at `home.jeffreyrandow.org:8076` is **offline for now**.
 
-Choose a profile that covers the band you want. A change of profile can affect other listeners sharing the same SDR.
+Choose a profile that covers the band you want. The app can switch profiles when you tune outside the current band. A profile change can affect other listeners sharing the same SDR.
 
 ## Tune and listen
 
@@ -23,9 +25,9 @@ Use **Presets** for NOAA Weather Radio and FRS/GMRS channels. Edit your own Quic
 
 ## HD Radio and digital voice
 
-Select a broadcast FM profile, tune a station and choose **HDR**. Allow 10 to 30 seconds for synchronization. If the station offers multiple programs, choose one from the HD Radio selector. A weak signal can prevent a lock. The receiver needs NRSC-5 support.
+Select a broadcast FM profile. On the waterfall, look for two solid strips flanking the main FM signal. These digital sidebands are a clue that the station broadcasts HD Radio. Tune to the center of the station and choose **HDR**. Allow 10 to 30 seconds for synchronization. If the station offers extra programs such as HD2 or HD3, choose one from the HD Radio selector. A weak signal can prevent a lock. The receiver needs NRSC-5 support.
 
-For digital voice, select a supported mode such as DMR and open **Digital** to see the call log. Available modes depend on the server.
+For digital voice, select a supported mode and open **Digital** to see the call log. Depending on the server, you can choose DMR, System Fusion (YSF), P25, D-STAR, NXDN or M17.
 
 ## Read messages
 
