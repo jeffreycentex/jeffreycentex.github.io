@@ -10,7 +10,7 @@ How to install KiwiSDR Remote Client (the **`main` branch**) and connect it to a
 
 ## Before you start
 
-- A **KiwiSDR address** as `hostname:port` (default port **8073**, for example `kiwi.example.net:8073`), or `https://host[:port]` for a TLS receiver. Find one on the [worldwide map](http://map.kiwisdr.com/) or the [receiver list](http://rx.kiwisdr.com/). To try the client right away, use mine in New Braunfels, Texas: `newbraunfels.proxy.kiwisdr.com:8073` ([open it in a browser](http://newbraunfels.proxy.kiwisdr.com:8073)).
+- A **KiwiSDR address** as `hostname:port` (default port **8073**, for example `kiwi.example.net:8073`), or `https://host[:port]` for a TLS receiver. Find one on the [worldwide map](http://map.kiwisdr.com/) or the [receiver list](http://rx.kiwisdr.com/). To try the client right away, use mine in New Braunfels, Texas: `home.jeffreyrandow.org:8075` ([open it in a browser](http://home.jeffreyrandow.org:8075)).
 - A [virtual audio cable](/docs/virtual-audio/) if you want to feed fldigi, WSJT-X or JS8Call.
 - **Python 3.10 or newer** and a C and C++17 compiler, only for a source install. Packaged builds include everything.
 - **Linux:** PortAudio and the usual Qt runtime libraries.
@@ -98,6 +98,8 @@ The pinned kiwiclient sources are already included. Use `python fetch_kiwiclient
 2. On **Listen**, set the frequency in kHz, the mode and the bandwidth.
 3. On **Audio**, choose an output under **Play to**. Turn on **Also play to** to send the same audio to a second device, for example your speakers and `BlackHole 2ch`. Each output has its own gain and remembers its selection.
 4. To record, open **Audio → Record to file**, choose a format and folder, and click **Record**. **Open** reveals the folder.
+
+My old proxy address is temporarily offline while the KiwiSDR developer works on traffic issues involving AI-built apps. Use `home.jeffreyrandow.org:8075` for my receiver.
 
 ### Waterfall
 

@@ -35,7 +35,7 @@ const projects = defineCollection({
   schema: z.object({
     title: z.string(),
     tagline: z.string(),
-    repo: z.string().url(),
+    repo: z.string().url().optional(),
     docs: z.string().optional(), // slug in the docs collection
     docsLabel: z.string().default('Install guide'),
     tags: z.array(z.string()).default([]),

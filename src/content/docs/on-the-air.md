@@ -20,7 +20,8 @@ Where to find me on the air and on the radio networks I use. I'm **N5SNT**, in N
 
 ## Receivers and stations
 
-- **KiwiSDR:** a public shortwave receiver you can [open in a browser](http://newbraunfels.proxy.kiwisdr.com:8073). You can also connect to it with the [KiwiSDR Remote Client](/projects/kiwisdr-remote/).
+- **KiwiSDR:** my New Braunfels receiver is available at [home.jeffreyrandow.org:8075](http://home.jeffreyrandow.org:8075). You can also connect to it with the [KiwiSDR Remote Client](/projects/kiwisdr-remote/).
+- **OpenWebRX+** will be at `home.jeffreyrandow.org:8076`. It’s still offline. [OpenWebRX+ operating instructions](/docs/openwebrx-remote/#decode-messages)
 - **Weather station:** reporting as AP086 (MesoWest and CWOP), APRS N5SNT-2, Weather Underground [KTXNEWBR1](https://www.wunderground.com/dashboard/pws/KTXNEWBR1), and CoCoRaHS. See [EMCOMM](/docs/emcomm/).
 
 ## Related

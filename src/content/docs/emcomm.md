@@ -43,7 +43,7 @@ Winlink is widely used in emergencies for formal, written messages such as statu
 
 ### fldigi net monitoring
 
-I monitor HF digital-mode nets with **fldigi**, using a receive-only setup that can follow nets on a schedule. My [FLDigi Net Scheduler](/projects/fldigi-net-scheduler/) retunes fldigi on a UTC schedule and can record the net, and the [KiwiSDR Remote Client](/projects/kiwisdr-remote/) lets me listen through a remote receiver, including [my own](http://newbraunfels.proxy.kiwisdr.com:8073). See [HF digital modes](/docs/hf-digital-modes/) for how to get started.
+I monitor HF digital-mode nets with **fldigi**, using a receive-only setup that can follow nets on a schedule. My [FLDigi Net Scheduler](/projects/fldigi-net-scheduler/) retunes fldigi on a UTC schedule and can record the net, and the [KiwiSDR Remote Client](/projects/kiwisdr-remote/) lets me listen through a remote receiver, including [my own](http://home.jeffreyrandow.org:8075). See [HF digital modes](/docs/hf-digital-modes/) for how to get started.
 
 ## Mesh networking
 

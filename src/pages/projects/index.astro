@@ -9,7 +9,7 @@ const projects = await getProjects();
     <div class="page-head">
       <p class="eyebrow">Projects</p>
       <h1>Tools for the bands.</h1>
-      <p>Open-source software for remote HF operating, SDR listening and digital-mode nets. Each project has an overview with screenshots here, an install guide in the docs, and source on GitHub.</p>
+      <p>Explore my radio clients, digital-mode tools and Webfront dashboard. Project pages include screenshots, setup instructions and operating guides.</p>
     </div>
     <div class="grid project-grid" style="margin-top:2rem">
       {projects.map((p) => (
@@ -22,8 +22,8 @@ const projects = await getProjects();
           <div class="chips">{p.data.tags.map((t) => <span class="chip">{t}</span>)}</div>
           <div class="btn-row" style="margin-top:.75rem">
             <a class="btn btn-primary" href={`/projects/${p.id}/`}>Overview</a>
-            {p.data.docs && <a class="btn" href={`/docs/${p.data.docs}/`}>Install guide</a>}
-            <a class="btn" href={p.data.repo} aria-label={`${p.data.title} on GitHub`}><Icon name="github" size={18} /></a>
+            {p.data.docs && <a class="btn" href={`/docs/${p.data.docs}/`}>{p.data.docsLabel}</a>}
+            {p.data.repo && <a class="btn" href={p.data.repo} aria-label={`${p.data.title} on GitHub`}><Icon name="github" size={18} /></a>}
           </div>
         </article>
       ))}

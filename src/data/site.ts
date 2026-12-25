@@ -27,7 +27,7 @@ export const site = {
   ],
   signal: '__jeffreycentex__',
   // My public KiwiSDR receiver (shortwave, listen live in a browser).
-  kiwi: 'http://newbraunfels.proxy.kiwisdr.com:8073',
+  kiwi: 'http://home.jeffreyrandow.org:8075',
   // Web resume at /resume/. Use its Print / Save as PDF button for a PDF.
   resumeUrl: '/resume/',
   nav: [

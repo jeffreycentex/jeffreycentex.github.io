@@ -32,7 +32,7 @@ screenshots:
 
 KiwiSDR Remote Client connects to a [KiwiSDR](http://kiwisdr.com) on your local network or over the internet, using the receiver protocol from the KiwiSDR team's [kiwiclient](https://github.com/jks-prv/kiwiclient). Listen through speakers, route audio to fldigi or WSJT-X through a virtual cable, or do both at once. You can also control tuning and mode through Hamlib rigctl. [Virtual audio cable guide](/docs/virtual-audio/) It is **receive-only**, so there is no transmit path and no PTT to worry about.
 
-To find a receiver, try the [KiwiSDR worldwide map](http://map.kiwisdr.com/), the [receiver list](http://rx.kiwisdr.com/), or [mine in New Braunfels, Texas](http://newbraunfels.proxy.kiwisdr.com:8073).
+To find a receiver, try the [KiwiSDR worldwide map](http://map.kiwisdr.com/), the [receiver list](http://rx.kiwisdr.com/), or [my New Braunfels receiver at home.jeffreyrandow.org:8075](http://home.jeffreyrandow.org:8075).
 
 ## Features
 

@@ -7,7 +7,7 @@ order: 10
 
 *Work in progress. This guide will grow as I add band-by-band details.*
 
-Digital modes turn audio tones into text, and a computer does the decoding. You can do it with your own radio, or receive-only through a remote [KiwiSDR](/docs/kiwisdr-remote/), such as [my public receiver](http://newbraunfels.proxy.kiwisdr.com:8073) in New Braunfels, Texas.
+Digital modes turn audio tones into text, and a computer does the decoding. You can do it with your own radio, or receive-only through a remote [KiwiSDR](/docs/kiwisdr-remote/), such as [my public receiver](http://home.jeffreyrandow.org:8075) in New Braunfels, Texas.
 
 ## What you need
 

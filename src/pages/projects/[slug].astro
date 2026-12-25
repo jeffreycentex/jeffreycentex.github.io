@@ -23,7 +23,7 @@ const [lead, ...rest] = d.screenshots;
       <div class="chips" style="margin-bottom:1rem">{d.platforms.map((p) => <span class="chip active">{p}</span>)}{d.tags.map((t) => <span class="chip">{t}</span>)}{d.license && <span class="chip">{d.license}</span>}</div>
       <div class="btn-row" style="margin-top:.5rem">
         {d.docs && <a class="btn btn-primary" href={`/docs/${d.docs}/`}>{d.docsLabel}</a>}
-        <a class="btn" href={d.repo}><Icon name="github" size={18} /> Source &amp; releases</a>
+        {d.repo && <a class="btn" href={d.repo}><Icon name="github" size={18} /> Source &amp; releases</a>}
       </div>
     </div>
 

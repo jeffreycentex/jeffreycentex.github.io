@@ -20,15 +20,19 @@ Start on the same local network to verify setup. For remote access, use a VPN ra
 
 ## Tune and monitor
 
-- Tap the frequency readout to enter a value, or use **−** and **+** with the selected tuning step. Current source builds accept kHz by default and also recognize Hz, kHz, and MHz suffixes.
+- Tap the frequency to open the keypad. Use **−** and **+** for step tuning. The display shows kHz to 10 Hz precision, with the radio’s filter width below it.
 - Use **VFO A/B** to choose the active VFO. **A = B** equalizes the two VFOs and **A ↔ B** swaps them.
 - **USB**, **LSB**, **AM**, and **FM** select the operating mode. **DATA** switches the radio into or out of its data variant. **FIL1–FIL3** select the radio’s configured IF filter presets. Their widths depend on your radio’s settings and mode.
 - Use **Quick Tune** to recall a preset. Long-press a preset to edit it or save the current frequency and mode. The preset editor lets you choose whether to recall mode, DATA, and filter along with the frequency.
 - **Signal** shows receive strength. **Output** and **SWR** help you monitor transmit power and antenna match. **TX Power** sets the requested output, while **RF Gain** controls receiver sensitivity. Speaker volume adjusts playback on your device.
 
-The current source build adds **CW** on both radios and **WFM** on the IC-705. Voice PTT stays locked in those modes. Turn **Keep Screen Awake** off in Settings if you want the screen to lock during background listening.
+The app supports **CW** on both radios and **WFM** on the IC-705. Voice PTT stays locked in those modes. Turn **Keep Screen Awake** off in Settings if you want the screen to lock during background listening.
+
+In **Settings → Quick Tunes**, use **Export Quick Tunes…** to back up your presets as JSON or **Import Quick Tunes…** to load them. **Theme** changes the appearance. The session log is in Settings.
 
 ## Choose receive and transmit settings
+
+**Receive Buffer** trades delay for smoother audio. Choose **Low** (100 ms) for a good local link, **Normal** (250 ms) for everyday listening or **High** (500 ms) when audio breaks up on a VPN or cellular connection.
 
 | Control | What it does |
 |---|---|
@@ -59,7 +63,9 @@ The app also disarms on events such as screen lock, backgrounding, audio route c
 
 ## Record and export
 
-Open **Settings → Advanced → Recording & Export**. Under **Session Recording**, choose **Start Recording** and then **Stop Recording** when finished. The app records receive audio as WAV. By default, the destination is **App Documents/Recordings**. Use **Choose Folder…** to select a folder in Files, including iCloud Drive if you want it there. **Latest Recording** lets you share the most recent file, and **Retry Failed Exports** is available if a destination becomes unavailable.
+Tap **Record** below the tuning controls while connected. Tap it again to stop. A dropped connection stops and saves the WAV file. Changing the receive volume or muting playback leaves the recording level alone.
+
+Open **Recordings** in the header to play, share or delete files. Playback mutes live audio and locks PTT. The app keeps recordings in its Documents folder, accessible through Files. Use **Choose Folder…** to copy future recordings to an additional destination such as iCloud Drive.
 
 ## Troubleshoot
 
